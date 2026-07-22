@@ -1,0 +1,5 @@
+function pmt(principal,annualRate,years){if(principal<=0||years<=0)return 0;const n=years*12,r=annualRate/100/12;if(r===0)return principal/n;return principal*r/(1-Math.pow(1+r,-n))}
+function loanBalance(principal,annualRate,payment,monthsPaid){if(principal<=0)return 0;const r=annualRate/100/12;if(monthsPaid<=0)return principal;if(r===0)return Math.max(0,principal-payment*monthsPaid);const bal=principal*Math.pow(1+r,monthsPaid)-payment*((Math.pow(1+r,monthsPaid)-1)/r);return Math.max(0,bal)}
+function mortgageStats(principal,annualRate,years,totalMonths,startMonth,manualPayment){const term=years*12;const calc=pmt(principal,annualRate,years);const pay=manualPayment>0?manualPayment:calc;const monthsPaid=Math.max(0,Math.min(term,totalMonths-startMonth));const balance=monthsPaid>0?loanBalance(principal,annualRate,pay,monthsPaid):principal;const totalPaid=pay*monthsPaid;return{term,calc,pay,monthsPaid,balance,totalPaid,principalRepaid:Math.max(0,principal-balance),interestPaid:Math.max(0,totalPaid-Math.max(0,principal-balance)),repaymentRatio:principal>0?(calc*term/principal):0}}
+
+export { pmt, loanBalance, mortgageStats };

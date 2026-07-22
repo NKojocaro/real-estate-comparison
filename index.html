@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>השוואת כדאיות נדל״ן ושוק ההון - גרסה 22</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>השוואת כדאיות נדל״ן, שכירות ושוק ההון <span class="pill">גרסה 22</span></h1>
+<p class="lead">המשתמש בוחר עד 3 חלופות להשוואה, כולל אפשרות לבחור אותו סוג מקרה כמה פעמים עם ערכים שונים. בגרסה זו תקציב הדיור מופרד מהון תזרימי חודשי פנוי, ניתן לשמור פרופילי הנחות, ועלויות רכישה מחולקות לעלויות חובה מחושבות ותוספות רשות.</p>
+<div class="toolbar">
+<button class="primary" onclick="calculateAll()">חשב מחדש</button>
+<button onclick="saveData()">שמור בדפדפן</button>
+<button onclick="loadData()">טען שמירה</button>
+<button onclick="resetData()">איפוס</button>
+<button onclick="exportCsv()">ייצוא CSV</button>
+<button onclick="window.print()">הדפסה / PDF</button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="panel">
+<h2>1. נתוני בסיס והנחות</h2>
+<div class="base-input-grid">
+<label class="base-field"><span>תקופת בדיקה בשנים</span><input id="years" inputmode="decimal" type="text" value="10"><small>משפיע על משכנתה, תשואה, שכירות ומספר מעברים כברירת מחדל.</small></label>
+<label class="base-field"><span>הון עצמי כולל זמין ₪</span><input id="equityAvailable" inputmode="decimal" type="text" value="1000000"><small>מה שלא ננעל בנדל״ן מושקע בשוק ההון.</small></label>
+<label class="base-field"><span>תקציב חודשי לדיור / נדל״ן ₪</span><input id="monthlyHousingBudget" inputmode="decimal" type="text" value="10000"><small>תקרה ייעודית להחזרי משכנתה, שכירות, תחזוקה והוצאות דיור נטו.</small></label>
+<label class="base-field"><span>הון תזרימי חודשי פנוי ₪</span><input id="freeMonthlyCash" inputmode="decimal" type="text" value="0"><small>כסף חודשי נוסף להשקעה בקופות או לכיסוי חריגות, בלי להגדיל את תקציב הדיור.</small></label>
+</div>
+<div class="scenario-control">
+<label><span>רמת סיכון / תרחיש</span><select id="scenarioSelect"></select></label>
+<button type="button" class="primary" onclick="applyScenarioToUsed()">טען הנחות לתרחיש</button>
+<label><span>שם פרופיל לשמירה</span><input id="profileName" type="text" placeholder="לדוגמה: תרחיש אישי מרכז"></label>
+<button type="button" onclick="saveAssumptionProfile()">שמור פרופיל הנחות</button>
+<button type="button" onclick="deleteAssumptionProfile()">מחק פרופיל נבחר</button>
+</div>
+<details class="collapsible-block">
+<summary>הצג / ערוך את טבלת הנחות השוק המלאה</summary>
+<div class="collapsible-content">
+<div class="table-wrap"><table id="assumptionsTable"><thead><tr><th>פרמטר</th><th>ערך פעיל</th><th>שמרני</th><th>בסיס</th><th>אופטימי</th><th>הסבר</th></tr></thead><tbody></tbody></table></div>
+</div>
+</details>
+</section>
+<section class="panel">
+<h2>2. פרמטרים פרטניים לפי חלופה להשוואה</h2>
+<p class="subtle">אפשר לבחור את אותו סוג מקרה בכמה חלופות שונות כדי לבדוק ערכים שונים. השדות מוצגים במבנה טבלאי כמו בגרסה 13; שדות מחושבים מתעדכנים אחרי שינוי ערך או לחיצה על “חשב מחדש”.</p>
+<div class="selection-grid" id="slots"></div>
+</section>
+<section class="panel">
+<h2>3. שורה תחתונה</h2>
+<div class="formula"><strong>נוסחה אחידה:</strong> שווי נכס בסוף − יתרת חוב − עלויות מכירה רעיונית + חשבון השקעות נטו − גירעון לא ממומן = הון נטו בסוף. תקציב הדיור נבדק בנפרד מההון התזרימי החודשי; עודפים וכסף פנוי מושקעים, וחריגות מוצגות.</div>
+<div class="outputs" id="outputs"></div>
+<details class="collapsible-block"><summary>פתח טבלת השוואה מסכמת מפורטת</summary><div class="collapsible-content"><div class="table-wrap"><table class="summary-table" id="summaryTable"><thead><tr id="summaryHead"></tr></thead><tbody></tbody></table></div></div></details>
+</section>
+<section class="panel">
+<h2>4. השוואה ונקודות איזון</h2>
+<div class="comparison-control"><label><span>להשוות מול</span><select id="compareBaseline" onchange="calculateAll()"><option value="0">חלופה 1</option><option value="1">חלופה 2</option><option value="2">חלופה 3</option><option value="min">החלופה הכי פחות כדאית</option><option value="max">החלופה הכי כדאית</option></select></label><button type="button" onclick="calculateAll()">רענן השוואה</button></div>
+<div class="comparison-grid" id="comparisonCards"></div>
+<details class="collapsible-block"><summary>פתח טבלת פירוט נקודות איזון</summary><div class="collapsible-content"><div class="table-wrap"><table class="summary-table" id="comparisonTable"><thead><tr><th>בדיקה</th><th>תוצאה</th><th>הסבר</th></tr></thead><tbody></tbody></table></div></div></details>
+</section>
+</main>
+<button aria-controls="quickCalculator" aria-expanded="false" class="calc-toggle" id="calcToggle" onclick="toggleQuickCalc()" title="מחשבון מהיר" type="button">🧮</button>
+<aside aria-label="מחשבון נגיש" class="floating-calculator" id="quickCalculator"><div class="calc-header"><strong>מחשבון מהיר</strong><button aria-label="סגור מחשבון" onclick="toggleQuickCalc(false)" type="button">×</button></div><div class="calc-pad"><input aria-label="תצוגת מחשבון" class="calc-display" id="quickCalcDisplay" placeholder="0" type="text" value=""><div class="calc-buttons"><button onclick="calcClear()" type="button">C</button><button onclick="calcBack()" type="button">⌫</button><button onclick="calcAppend('%')" type="button">%</button><button onclick="calcAppend('/')" type="button">÷</button><button onclick="calcAppend('7')" type="button">7</button><button onclick="calcAppend('8')" type="button">8</button><button onclick="calcAppend('9')" type="button">9</button><button onclick="calcAppend('*')" type="button">×</button><button onclick="calcAppend('4')" type="button">4</button><button onclick="calcAppend('5')" type="button">5</button><button onclick="calcAppend('6')" type="button">6</button><button onclick="calcAppend('-')" type="button">−</button><button onclick="calcAppend('1')" type="button">1</button><button onclick="calcAppend('2')" type="button">2</button><button onclick="calcAppend('3')" type="button">3</button><button onclick="calcAppend('+')" type="button">+</button><button onclick="calcAppend('0')" type="button">0</button><button onclick="calcAppend('.')" type="button">.</button><button onclick="calcAppend('000')" type="button">000</button><button onclick="calcEval()" type="button">=</button></div></div></aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

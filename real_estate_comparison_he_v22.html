@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>השוואת כדאיות נדל״ן ושוק ההון - גרסה 22</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--text:#172033;--muted:#647084;--border:#d9dee8;--accent:#2157d6;--accent-soft:#e9efff;--good:#087443;--warn:#a05a00;--bad:#a4262c;--cell:#fbfcff;--header:#eef2f8;--shadow:0 10px 28px rgba(21,31,52,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}header{background:linear-gradient(135deg,#fff 0%,#eef3ff 100%);border-bottom:1px solid var(--border);padding:28px 24px}.wrap{max-width:1420px;margin:0 auto;padding:0 18px}h1,h2,h3{margin:0 0 10px}h1{font-size:30px}h2{font-size:22px;margin-top:28px}h3{font-size:18px}p{margin:8px 0}.lead,.subtle{color:var(--muted)}.lead{max-width:980px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.03)}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:hover{filter:brightness(.98)}main{padding:22px 0 42px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-bottom:22px}.note{background:#fff9e8;border:1px solid #f0d48b;border-radius:14px;padding:12px 14px;color:#5f4300;margin:12px 0}.base-input-grid{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;margin:12px 0 18px}.base-field{display:block;border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff}.base-field span{display:block;font-weight:700;margin-bottom:7px}.base-field small{display:block;margin-top:7px;color:var(--muted);font-size:12px}input,select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 9px;font:inherit;background:var(--cell);color:var(--text)}input[type=text][inputmode=decimal]{direction:ltr;text-align:left}input[readonly]{background:#f0f2f6;color:var(--muted)}.scenario-control{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:14px;background:#f8faff}.scenario-control label{flex:1 1 320px}.scenario-control span{display:block;font-weight:700;margin-bottom:6px}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:#fff}table{width:100%;border-collapse:collapse;min-width:760px}th,td{border-bottom:1px solid var(--border);border-left:1px solid var(--border);padding:8px;vertical-align:middle;text-align:right}th:last-child,td:last-child{border-left:none}tr:last-child td{border-bottom:none}th{background:var(--header);font-weight:700;color:#24304a;position:sticky;top:0;z-index:1}td.label{background:#fafbfe;font-weight:600;width:260px}.collapsible-block{margin:12px 0;border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden}.collapsible-block>summary{cursor:pointer;list-style:none;padding:12px 14px;background:#f8faff;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid transparent}.collapsible-block>summary::-webkit-details-marker{display:none}.collapsible-block>summary::after{content:"פתיחה";font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid #cfdcff;border-radius:999px;padding:4px 9px;white-space:nowrap}.collapsible-block[open]>summary{border-bottom-color:var(--border)}.collapsible-block[open]>summary::after{content:"סגירה"}.collapsible-content{padding:12px}.formula{background:#f4f6fa;border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:#24304a}.selection-grid{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:16px}.slot-card{border:1px solid var(--border);border-radius:16px;background:#fff;overflow:hidden}.slot-head{padding:14px 16px;background:var(--header);border-bottom:1px solid var(--border)}.slot-body{padding:12px}.slot-controls{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:10px}.field{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#27324b}.field small{display:block;margin-top:6px;color:var(--muted);font-size:11px}.field.full{grid-column:1 / -1}.calc-field{background:#f7fbff}.calc-field label::after{content:" מחושב";color:var(--accent);font-size:11px;font-weight:700;margin-inline-start:4px}.outputs{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:12px;margin-top:12px}.metric{border:1px solid var(--border);border-radius:14px;padding:14px;background:#fff}.metric .name{color:var(--muted);font-size:13px}.metric .value{font-size:23px;font-weight:800;margin-top:4px;direction:ltr;text-align:right}.metric .desc{color:var(--muted);font-size:12px;margin-top:4px}.best{background:#ecfff5;color:var(--good);font-weight:800}.low{background:#fff3f3;color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}.bad{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}.comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px;margin:12px 0 16px}.comparison-control{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0 16px;padding:12px;border:1px solid var(--border);border-radius:14px;background:#f8faff}.comparison-control label{flex:1 1 280px}.comparison-control span{display:block;font-weight:700;margin-bottom:6px}.calc-toggle{position:fixed;left:18px;bottom:18px;width:58px;height:58px;border-radius:999px;background:var(--accent);color:#fff;border-color:var(--accent);font-size:25px;z-index:31;box-shadow:0 10px 26px rgba(21,31,52,.22);display:flex;align-items:center;justify-content:center;padding:0}.floating-calculator{position:fixed;left:18px;bottom:88px;width:285px;z-index:30;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;direction:ltr;transform:translateY(10px) scale(.96);opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}.floating-calculator.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}.calc-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--accent);color:#fff;direction:rtl}.calc-header button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none;padding:4px 9px;border-radius:8px}.calc-pad{padding:10px;direction:ltr}.calc-display{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:18px;text-align:left;direction:ltr;background:#f7f9fd;margin-bottom:8px}.calc-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.calc-buttons button{padding:9px 0;border-radius:10px;font-size:14px;box-shadow:none}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;margin-inline-start:6px}.summary-table td:nth-child(n+2),.summary-table th:nth-child(n+2){direction:ltr;text-align:left}@media(max-width:1050px){.selection-grid,.outputs,.comparison-grid{grid-template-columns:1fr}.base-input-grid{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}table{min-width:650px}}@media(max-width:620px){.floating-calculator{left:12px;right:12px;bottom:82px;width:auto}.calc-toggle{left:12px;bottom:12px}}
+
+/* v18: מקרה 4 עם פירוט עלויות מקופל, בחירת חלופות, תקציב מפוצל ופרופילי הנחות */
+.selection-grid{grid-template-columns:repeat(3,minmax(320px,1fr));align-items:start}
+.slot-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.slot-head{padding:14px 16px;background:var(--header);border-bottom:1px solid var(--border)}
+.slot-body{padding:12px}
+.slot-controls{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+.case-table{min-width:0;width:100%;table-layout:fixed}
+.case-table td{vertical-align:top}
+.case-table td.label{width:48%;font-weight:700;background:#fafbfe;color:#263149}
+.case-table td.input-cell{width:52%}
+.case-table label{display:block;font-weight:700}
+.case-table small{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.35}
+.case-table input,.case-table select{width:100%;min-width:0}
+.case-table .calc-row td{background:#f7fbff}
+.case-table .calc-row td.label::after{content:' מחושב';color:var(--accent);font-size:11px;font-weight:700;margin-inline-start:4px}
+.case-table .section-row td{background:#eef2f8;font-weight:800;color:#24304a;text-align:center}
+.slot-card .table-wrap{overflow-x:visible}
+@media(max-width:1050px){.selection-grid{grid-template-columns:1fr}.case-table{table-layout:auto}}
+@media(max-width:620px){.case-table,.case-table tbody,.case-table tr,.case-table td{display:block;width:100%!important}.case-table td.label{border-left:none}.case-table td.input-cell{border-left:none}.case-table tr{border-bottom:1px solid var(--border)}.case-table tr:last-child{border-bottom:none}.case-table td{border-bottom:none}}
+
+
+.inner-details{border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden}.inner-details>summary{cursor:pointer;padding:10px 12px;background:#f8faff;font-weight:800;color:#24304a;list-style:none;display:flex;justify-content:space-between;align-items:center}.inner-details>summary::-webkit-details-marker{display:none}.inner-details>summary::after{content:'פתיחה';font-size:11px;color:var(--accent);background:var(--accent-soft);border:1px solid #cfdcff;border-radius:999px;padding:3px 8px}.inner-details[open]>summary::after{content:'סגירה'}.inner-details .inner-content{padding:10px}.case-subtable{width:100%;min-width:0;table-layout:fixed;border:1px solid var(--border);border-radius:10px;overflow:hidden}.case-subtable td{border-bottom:1px solid var(--border)}.case-subtable tr:last-child td{border-bottom:none}.detail-row>td{background:#fff}
+
+
+/* v22: ארגון מקרים לבלוקים עם קיפולי אופציונלי / תוספות / מתקדם */
+.case-table .section-row td{
+  background:linear-gradient(90deg,#eef4ff 0%,#f8fbff 100%);
+  text-align:right;
+  font-size:15px;
+  border-top:8px solid #fff;
+  padding:12px 14px;
+}
+.case-table .section-row td::before{
+  content:"";
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:999px;
+  background:var(--accent);
+  margin-left:8px;
+}
+.case-table .detail-row>td{
+  padding:8px 10px;
+  background:#fff;
+}
+.case-subtable .section-row td{
+  border-top:0;
+  font-size:13px;
+  background:#f7f9fd;
+}
+.case-subtable .detail-row>td{
+  padding:6px;
+}
+.inner-details{
+  box-shadow:none;
+}
+.inner-details>summary{
+  font-size:13px;
+}
+
+@media print{.toolbar,.calc-toggle,.floating-calculator{display:none}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>השוואת כדאיות נדל״ן, שכירות ושוק ההון <span class="pill">גרסה 22</span></h1>
+<p class="lead">המשתמש בוחר עד 3 חלופות להשוואה, כולל אפשרות לבחור אותו סוג מקרה כמה פעמים עם ערכים שונים. בגרסה זו תקציב הדיור מופרד מהון תזרימי חודשי פנוי, ניתן לשמור פרופילי הנחות, ועלויות רכישה מחולקות לעלויות חובה מחושבות ותוספות רשות.</p>
+<div class="toolbar">
+<button class="primary" onclick="calculateAll()">חשב מחדש</button>
+<button onclick="saveData()">שמור בדפדפן</button>
+<button onclick="loadData()">טען שמירה</button>
+<button onclick="resetData()">איפוס</button>
+<button onclick="exportCsv()">ייצוא CSV</button>
+<button onclick="window.print()">הדפסה / PDF</button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="panel">
+<h2>1. נתוני בסיס והנחות</h2>
+<div class="base-input-grid">
+<label class="base-field"><span>תקופת בדיקה בשנים</span><input id="years" inputmode="decimal" type="text" value="10"><small>משפיע על משכנתה, תשואה, שכירות ומספר מעברים כברירת מחדל.</small></label>
+<label class="base-field"><span>הון עצמי כולל זמין ₪</span><input id="equityAvailable" inputmode="decimal" type="text" value="1000000"><small>מה שלא ננעל בנדל״ן מושקע בשוק ההון.</small></label>
+<label class="base-field"><span>תקציב חודשי לדיור / נדל״ן ₪</span><input id="monthlyHousingBudget" inputmode="decimal" type="text" value="10000"><small>תקרה ייעודית להחזרי משכנתה, שכירות, תחזוקה והוצאות דיור נטו.</small></label>
+<label class="base-field"><span>הון תזרימי חודשי פנוי ₪</span><input id="freeMonthlyCash" inputmode="decimal" type="text" value="0"><small>כסף חודשי נוסף להשקעה בקופות או לכיסוי חריגות, בלי להגדיל את תקציב הדיור.</small></label>
+</div>
+<div class="scenario-control">
+<label><span>רמת סיכון / תרחיש</span><select id="scenarioSelect"></select></label>
+<button type="button" class="primary" onclick="applyScenarioToUsed()">טען הנחות לתרחיש</button>
+<label><span>שם פרופיל לשמירה</span><input id="profileName" type="text" placeholder="לדוגמה: תרחיש אישי מרכז"></label>
+<button type="button" onclick="saveAssumptionProfile()">שמור פרופיל הנחות</button>
+<button type="button" onclick="deleteAssumptionProfile()">מחק פרופיל נבחר</button>
+</div>
+<details class="collapsible-block">
+<summary>הצג / ערוך את טבלת הנחות השוק המלאה</summary>
+<div class="collapsible-content">
+<div class="table-wrap"><table id="assumptionsTable"><thead><tr><th>פרמטר</th><th>ערך פעיל</th><th>שמרני</th><th>בסיס</th><th>אופטימי</th><th>הסבר</th></tr></thead><tbody></tbody></table></div>
+</div>
+</details>
+</section>
+<section class="panel">
+<h2>2. פרמטרים פרטניים לפי חלופה להשוואה</h2>
+<p class="subtle">אפשר לבחור את אותו סוג מקרה בכמה חלופות שונות כדי לבדוק ערכים שונים. השדות מוצגים במבנה טבלאי כמו בגרסה 13; שדות מחושבים מתעדכנים אחרי שינוי ערך או לחיצה על “חשב מחדש”.</p>
+<div class="selection-grid" id="slots"></div>
+</section>
+<section class="panel">
+<h2>3. שורה תחתונה</h2>
+<div class="formula"><strong>נוסחה אחידה:</strong> שווי נכס בסוף − יתרת חוב − עלויות מכירה רעיונית + חשבון השקעות נטו − גירעון לא ממומן = הון נטו בסוף. תקציב הדיור נבדק בנפרד מההון התזרימי החודשי; עודפים וכסף פנוי מושקעים, וחריגות מוצגות.</div>
+<div class="outputs" id="outputs"></div>
+<details class="collapsible-block"><summary>פתח טבלת השוואה מסכמת מפורטת</summary><div class="collapsible-content"><div class="table-wrap"><table class="summary-table" id="summaryTable"><thead><tr id="summaryHead"></tr></thead><tbody></tbody></table></div></div></details>
+</section>
+<section class="panel">
+<h2>4. השוואה ונקודות איזון</h2>
+<div class="comparison-control"><label><span>להשוות מול</span><select id="compareBaseline" onchange="calculateAll()"><option value="0">חלופה 1</option><option value="1">חלופה 2</option><option value="2">חלופה 3</option><option value="min">החלופה הכי פחות כדאית</option><option value="max">החלופה הכי כדאית</option></select></label><button type="button" onclick="calculateAll()">רענן השוואה</button></div>
+<div class="comparison-grid" id="comparisonCards"></div>
+<details class="collapsible-block"><summary>פתח טבלת פירוט נקודות איזון</summary><div class="collapsible-content"><div class="table-wrap"><table class="summary-table" id="comparisonTable"><thead><tr><th>בדיקה</th><th>תוצאה</th><th>הסבר</th></tr></thead><tbody></tbody></table></div></div></details>
+</section>
+</main>
+<button aria-controls="quickCalculator" aria-expanded="false" class="calc-toggle" id="calcToggle" onclick="toggleQuickCalc()" title="מחשבון מהיר" type="button">🧮</button>
+<aside aria-label="מחשבון נגיש" class="floating-calculator" id="quickCalculator"><div class="calc-header"><strong>מחשבון מהיר</strong><button aria-label="סגור מחשבון" onclick="toggleQuickCalc(false)" type="button">×</button></div><div class="calc-pad"><input aria-label="תצוגת מחשבון" class="calc-display" id="quickCalcDisplay" placeholder="0" type="text" value=""><div class="calc-buttons"><button onclick="calcClear()" type="button">C</button><button onclick="calcBack()" type="button">⌫</button><button onclick="calcAppend('%')" type="button">%</button><button onclick="calcAppend('/')" type="button">÷</button><button onclick="calcAppend('7')" type="button">7</button><button onclick="calcAppend('8')" type="button">8</button><button onclick="calcAppend('9')" type="button">9</button><button onclick="calcAppend('*')" type="button">×</button><button onclick="calcAppend('4')" type="button">4</button><button onclick="calcAppend('5')" type="button">5</button><button onclick="calcAppend('6')" type="button">6</button><button onclick="calcAppend('-')" type="button">−</button><button onclick="calcAppend('1')" type="button">1</button><button onclick="calcAppend('2')" type="button">2</button><button onclick="calcAppend('3')" type="button">3</button><button onclick="calcAppend('+')" type="button">+</button><button onclick="calcAppend('0')" type="button">0</button><button onclick="calcAppend('.')" type="button">.</button><button onclick="calcAppend('000')" type="button">000</button><button onclick="calcEval()" type="button">=</button></div></div></aside>
+<script>
+const moneyFmt = new Intl.NumberFormat('he-IL',{style:'currency',currency:'ILS',maximumFractionDigits:0});
+const numFmt = new Intl.NumberFormat('he-IL',{maximumFractionDigits:0});
+const pctFmt = new Intl.NumberFormat('he-IL',{maximumFractionDigits:2});
+const slotCount=3;
+const ASSUMPTION_PROFILE_KEY="realEstateAssumptionProfilesV18";
+const ASSUMPTION_PROFILE_FALLBACK_KEYS=["realEstateAssumptionProfilesV17"];
+const assumptionDefs=[
+  ['appreciation','עליית ערך נדל״ן שנתית %',1,3,5,'משפיעה על שווי נכסי נדל״ן בסוף התקופה'],
+  ['inflation','אינפלציה שנתית להצגה ריאלית %',3,2.5,2,'משמשת להצגת הון נטו ריאלי'],
+  ['mortgageRate','ריבית משכנתה ממוצעת %',6.2,5.2,4.5,'משמשת בחישובי שפיצר ויתרת חוב'],
+  ['altReturn','תשואת שוק ההון / קופות שנתית %',3,6,8,'משפיעה על הון שלא הושקע בנדל״ן ועל חיסכון חודשי'],
+  ['capitalGainsTax','מס רווחי הון על השקעות %',25,25,25,'מחושב רק על רווח חיובי בהשקעות'],
+  ['rentGrowth','עליית שכירות שנתית %',3.5,3,2.5,'משפיעה על שכירות משולמת ומתקבלת'],
+  ['constructionIndex','מדד תשומות בנייה שנתי %',4.5,3,2,'ייחודי לדירה על הנייר'],
+  ['maintenancePct','תחזוקה שנתית משווי הנכס %',0.6,0.5,0.4,'אם לא הוזנה תחזוקה ידנית'],
+  ['vacancyMonths','חודשי ריקנות בשנה',1,0.5,0,'משפיע על שכירות נטו מנכס מושכר'],
+  ['rentTaxPct','מס/הוצאות שכירות מתקבלת %',15,10,7,'מפחית שכירות ברוטו לשכירות נטו'],
+  ['sellingCostPct','עלות מכירה רעיונית בסוף %',2,2,2,'מיושם בכל המקרים שיש בהם נכס נדל״ן'],
+  ['vatPct','מע״מ על שירותים %',18,18,18,'נוסף לעו״ד, תיווך ושירותים מקצועיים'],
+  ['brokerPct','תיווך ברירת מחדל % לפני מע״מ',2,1.5,1,'ריק בשדה החלופה = שימוש בערך הזה. אפשר להזין 0 אם אין מתווך'],
+  ['lawyerPct','עו״ד רוכש % לפני מע״מ',1,0.75,0.5,'ריק בשדה החלופה = שימוש בערך הזה'],
+  ['mortgageFixedCost','עלויות משכנתה בסיסיות ₪',30000,15000,7500,'ייעוץ, שמאות, פתיחת תיק ועלויות בנקאיות משוערות'],
+  ['registryFixedCost','שמאות/אגרות/רישום בסיסי ₪',20000,10000,7500,'אגרות, נסחים, רישומים ובדיקות בסיסיות שאינן תלויות ישירות במחיר'],
+  ['contractorLegalCost','עו״ד קבלן/רישום זכויות בדירה חדשה ₪',7000,7000,7000,'רלוונטי בעיקר לדירה על הנייר; ניתן לשנות ידנית בחלופה']
+];
+const assumptionMap=Object.fromEntries(assumptionDefs.map(r=>[r[0],r]));
+const defaultsByType={
+  none:{},
+  case1:{price:2200000,equity:700000,ltvLimit:75,mortgageYears:30,manualMortgage:'',manualPayment:'',taxStatus:'single',manualPurchaseTax:'',brokerPct:'',lawyerPct:'',mortgageFixedCost:'',registryFixedCost:'',manualRequiredCosts:'',inspectionCost:0,advisorCost:0,renovationCost:0,furnitureCost:0,extraCosts:0,manualMaintenance:'',manualSelling:'',endTaxes:0,monthlyInvestment:0},
+  case2:{price:2200000,equity:650000,ltvLimit:75,mortgageYears:30,manualMortgage:'',manualPayment:'',waitMonths:36,rentUntilDelivery:6500,mortgageStartMonth:24,bridgeMonthlyCost:1500,taxStatus:'single',manualPurchaseTax:'',brokerPct:0,lawyerPct:'',mortgageFixedCost:'',registryFixedCost:'',contractorLegalCost:'',manualRequiredCosts:'',inspectionCost:0,advisorCost:0,upgrades:0,renovationCost:0,furnitureCost:0,extraCosts:0,manualMaintenance:'',manualSelling:'',endTaxes:0,monthlyInvestment:0},
+  case3:{price:1500000,equity:450000,ltvLimit:75,mortgageYears:25,manualMortgage:'',manualPayment:'',rentReceived:4800,manualVacancy:'',manualRentTax:'',rentPaid:7000,moveCost:25000,moveCount:'',taxStatus:'single',manualPurchaseTax:'',brokerPct:'',lawyerPct:'',mortgageFixedCost:'',registryFixedCost:'',manualRequiredCosts:'',inspectionCost:0,advisorCost:0,renovationCost:0,furnitureCost:0,extraCosts:0,manualMaintenance:'',manualSelling:'',endTaxes:0,monthlyInvestment:0},
+  case4:{rentPaid:7000,moveCost:25000,moveCount:'',extraCosts:0,monthlyInvestment:0}
+};
+const typeNames={none:'לא להשוות',case1:'קניית דירה יד 2 למגורים',case2:'דירה על הנייר ואז מגורים',case3:'קניית נכס + מגורים בשכירות',case4:'שוק ההון בלבד + שכירות'};
+let results=[];
+function parseInputNumber(raw){if(raw===null||raw===undefined)return 0;let s=String(raw).trim();if(!s)return 0;s=s.replace(/,/g,'').replace(/₪/g,'').replace(/%/g,'').trim();const lower=s.toLowerCase();let mult=1;if(lower.endsWith('k')||lower.endsWith('אלף')){mult=1000;s=s.replace(/k$/i,'').replace(/אלף$/,'').trim()}else if(lower.endsWith('m')||lower.endsWith('מ')||lower.endsWith('מליון')||lower.endsWith('מיליון')){mult=1000000;s=s.replace(/m$/i,'').replace(/מ$/,'').replace(/מליון$/,'').replace(/מיליון$/,'').trim()}const n=Number(s);return Number.isFinite(n)?n*mult:0}
+function fmtMoney(n){return moneyFmt.format(Math.round(n||0))}function fmtNum(n){return numFmt.format(Math.round(n||0))}function fmtPct(n){return pctFmt.format(n||0)+'%'}
+function el(id){return document.getElementById(id)}function getInput(id){const e=el(id);return e?parseInputNumber(e.value):0}function raw(id){const e=el(id);return e?String(e.value).trim():''}function hasInput(id){return raw(id)!==''}function setInput(id,v){const e=el(id);if(e)e.value=Number.isFinite(v)?Number(v).toLocaleString('en-US',{maximumFractionDigits:4}):v}function esc(s){return String(s).replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[ch]||ch))}
+function builtInScenarioOptions(){return [['conservative','שמרני'],['base','בסיס'],['optimistic','אופטימי'],['average','ממוצע בין התרחישים'],['manual','ידני — לא לדרוס ערכים פעילים']]}
+function getProfiles(){try{let rawProfile=localStorage.getItem(ASSUMPTION_PROFILE_KEY);if(!rawProfile){for(const k of ASSUMPTION_PROFILE_FALLBACK_KEYS||[]){rawProfile=localStorage.getItem(k);if(rawProfile)break}}return JSON.parse(rawProfile||'{}')||{}}catch(e){return {}}}
+function setProfiles(profiles){localStorage.setItem(ASSUMPTION_PROFILE_KEY,JSON.stringify(profiles||{}))}
+function refreshScenarioSelect(selected){const sel=el('scenarioSelect');if(!sel)return;const cur=selected||sel.value||'base';let html=builtInScenarioOptions().map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');const profiles=getProfiles();const names=Object.keys(profiles).sort((a,b)=>a.localeCompare(b,'he'));if(names.length){html+=`<optgroup label="פרופילים שמורים">`+names.map(n=>`<option value="profile:${esc(n)}">${esc(n)}</option>`).join('')+`</optgroup>`}sel.innerHTML=html;if([...sel.options].some(o=>o.value===cur))sel.value=cur;else sel.value='base'}
+function scenarioValue(def, scenario){const c=def[2],b=def[3],o=def[4];if(scenario==='conservative')return c;if(scenario==='base')return b;if(scenario==='optimistic')return o;if(scenario==='average')return (c+b+o)/3;return getInput(def[0]+'_used')}
+function buildAssumptions(){const tb=el('assumptionsTable').querySelector('tbody');tb.innerHTML='';for(const def of assumptionDefs){const [key,label,c,b,o,help]=def;tb.insertAdjacentHTML('beforeend',`<tr><td class="label">${label}</td><td><input id="${key}_used" inputmode="decimal" type="text" value="${b}"></td><td>${c}</td><td>${b}</td><td>${o}</td><td class="subtle">${help}</td></tr>`)}refreshScenarioSelect('base')}
+function applyScenarioToUsed(){const sc=el('scenarioSelect').value;if(sc==='manual'){calculateAll();return}if(sc.startsWith('profile:')){const name=sc.slice(8);const profile=getProfiles()[name];if(profile){for(const def of assumptionDefs){if(profile[def[0]]!==undefined)setInput(def[0]+'_used',profile[def[0]])}}calculateAll();return}for(const def of assumptionDefs){setInput(def[0]+'_used',scenarioValue(def,sc))}calculateAll()}
+function saveAssumptionProfile(){const name=raw('profileName');if(!name){alert('צריך להזין שם לפרופיל');return}const profiles=getProfiles();const vals={};for(const def of assumptionDefs)vals[def[0]]=getInput(def[0]+'_used');profiles[name]=vals;setProfiles(profiles);refreshScenarioSelect('profile:'+name);alert('פרופיל ההנחות נשמר בדפדפן');calculateAll()}
+function deleteAssumptionProfile(){const sc=el('scenarioSelect').value;if(!sc.startsWith('profile:')){alert('בחר פרופיל שמור למחיקה');return}const name=sc.slice(8);if(!confirm('למחוק את פרופיל ההנחות "'+name+'"?'))return;const profiles=getProfiles();delete profiles[name];setProfiles(profiles);refreshScenarioSelect('base');applyScenarioToUsed()}
+function globals(){const g={years:getInput('years'),equityAvailable:getInput('equityAvailable'),monthlyHousingBudget:getInput('monthlyHousingBudget'),freeMonthlyCash:getInput('freeMonthlyCash')};for(const def of assumptionDefs)g[def[0]]=getInput(def[0]+'_used');g.months=Math.max(0,Math.round(g.years*12));g.monthlyAlt=Math.pow(1+g.altReturn/100,1/12)-1;g.monthlyRentGrowth=Math.pow(1+g.rentGrowth/100,1/12)-1;return g}
+function fieldHtml(slot,field,label,value,opts={}){const id=`alt${slot}_${field}`;const rowCls=opts.calc?' class="calc-row"':'';const ro=opts.readonly?' readonly':'';const ph=opts.placeholder?` placeholder="${opts.placeholder}"`:'';const small=opts.small?`<small>${opts.small}</small>`:'';return `<tr${rowCls}><td class="label"><label for="${id}">${label}</label>${small}</td><td class="input-cell"><input id="${id}" inputmode="decimal" type="text" value="${value??''}"${ph}${ro} oninput="handleInputChange(event)"></td></tr>`}
+function selectHtml(slot,field,label,value,options){const id=`alt${slot}_${field}`;return `<tr><td class="label"><label for="${id}">${label}</label></td><td class="input-cell"><select id="${id}" onchange="handleInputChange(event)">${options.map(o=>`<option value="${o[0]}" ${o[0]===value?'selected':''}>${o[1]}</option>`).join('')}</select></td></tr>`}
+function sectionRow(title){return `<tr class="section-row"><td colspan="2">${title}</td></tr>`}
+function detailsRows(title,rows){return `<tr class="detail-row"><td colspan="2"><details class="inner-details"><summary>${title}</summary><div class="inner-content"><table class="case-subtable"><tbody>${rows}</tbody></table></div></details></td></tr>`}
+function renderSlots(){const root=el('slots');const prev=[];for(let i=1;i<=slotCount;i++)prev[i]={type:raw(`slot${i}_type`),name:raw(`slot${i}_name`)};root.innerHTML='';for(let i=1;i<=slotCount;i++){const type=prev[i].type||defaultSlotType(i);const name=prev[i].name||typeNames[type];root.insertAdjacentHTML('beforeend',`<div class="slot-card" id="slot${i}Card"><div class="slot-head"><h3>חלופה ${i}</h3><div class="slot-controls"><label><span class="subtle">סוג מקרה</span><select id="slot${i}_type" onchange="changeSlotType(${i})">${Object.entries(typeNames).map(([k,v])=>`<option value="${k}" ${k===type?'selected':''}>${v}</option>`).join('')}</select></label><label><span class="subtle">שם חלופה, אופציונלי</span><input id="slot${i}_name" type="text" value="${esc(name)}" oninput="handleInputChange(event)"></label></div></div><div class="slot-body"><div class="table-wrap"><table class="case-table"><tbody id="slot${i}Fields"></tbody></table></div><div class="note" id="slot${i}Warnings" style="display:none"></div></div></div>`);renderFields(i,type)}addInputListeners();calculateAll()}
+function defaultSlotType(i){return i===1?'case1':i===2?'case3':'case4'}
+function getDefault(slot,type,field){const existing=raw(`alt${slot}_${field}`);if(existing!=='')return existing;return defaultsByType[type]?.[field]??''}
+
+
+function renderFields(slot,type){
+  const root=el(`slot${slot}Fields`);
+  if(!root)return;
+  root.innerHTML='';
+  if(type==='none'){
+    root.innerHTML='<tr><td colspan="2" class="subtle">החלופה לא משתתפת בהשוואה.</td></tr>';
+    return;
+  }
+  const block=(title,mainRows,optionalRows='',additionRows='',advancedRows='')=>{
+    let html=sectionRow(title)+mainRows;
+    if(optionalRows)html+=detailsRows('אופציונלי',optionalRows);
+    if(additionRows)html+=detailsRows('תוספות',additionRows);
+    if(advancedRows)html+=detailsRows('מתקדם / נתונים מחושבים',advancedRows);
+    return html;
+  };
+  const investmentBlock=()=>block(
+    'השקעות וקופות',
+    fieldHtml(slot,'monthlyInvestment','השקעה חודשית נוספת לקופות ₪',getDefault(slot,type,'monthlyInvestment'),{small:'מתווספת להשקעות בכל חודש, בנוסף לעודף תקציבי אוטומטי אם קיים.'}),
+    '',
+    '',
+    fieldHtml(slot,'investStart_calc','יתרת הון התחלתית להשקעות ₪',0,{readonly:true,calc:true})
+  );
+  const fundingAdvanced=()=>(
+    fieldHtml(slot,'bankMax_calc','משכנתה מקסימלית לפי בנק ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'minEquity_calc','הון עצמי מינימלי לפי בנק ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'requiredMortgage_calc','משכנתה נדרשת לפי ההון שהוזן ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'mortgage_calc','סכום משכנתה שנכנס לחישוב ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'fundingGap_calc','גירעון/פער הון מול דרישת הבנק ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'actualEquity_calc','הון שננעל בפועל בנדל״ן ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'payment_calc','החזר חודשי משכנתה ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'balance_calc','יתרת חוב בסוף ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'totalPaid_calc','סך החזרים ששולמו לבנק ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'principalRepaid_calc','קרן שנפרעה מתוך המשכנתה ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'interestPaid_calc','ריבית משוערת ששולמה ₪',0,{readonly:true,calc:true})+
+    fieldHtml(slot,'repaymentRatio_calc','יחס החזר לכל 1 ₪ לאורך המשכנתה',0,{readonly:true,calc:true})
+  );
+  const saleAdvanced=()=>(
+    fieldHtml(slot,'manualSelling','עלות מכירה ידנית בסוף ₪, אופציונלי',getDefault(slot,type,'manualSelling'),{placeholder:'ריק = לפי הנחה כללית'})+
+    fieldHtml(slot,'endTaxes','מס שבח / קנסות בסוף ₪',getDefault(slot,type,'endTaxes'))+
+    fieldHtml(slot,'manualMaintenance','תחזוקה שנתית ידנית ₪, אופציונלי',getDefault(slot,type,'manualMaintenance'),{placeholder:'ריק = לפי הנחה כללית'})
+  );
+
+  if(type==='case1'){
+    root.innerHTML=
+      block('על הנכס',
+        fieldHtml(slot,'price','מחיר/שווי דירה ₪',getDefault(slot,type,'price'))+
+        fieldHtml(slot,'equity','הון עצמי לעסקה ₪',getDefault(slot,type,'equity')),
+        '',
+        purchaseCostsRows(slot,type),
+        saleAdvanced()
+      )+
+      block('מימון',
+        fieldHtml(slot,'mortgageYears','תקופת משכנתה בשנים',getDefault(slot,type,'mortgageYears')),
+        fieldHtml(slot,'ltvLimit','אחוז מימון מקסימלי לפי בנק %',getDefault(slot,type,'ltvLimit'))+
+        fieldHtml(slot,'manualMortgage','משכנתה ידנית ₪, אופציונלי',getDefault(slot,type,'manualMortgage'),{placeholder:'ריק = מחושב'})+
+        fieldHtml(slot,'manualPayment','החזר חודשי ידני ₪, אופציונלי',getDefault(slot,type,'manualPayment'),{placeholder:'ריק = שפיצר'}),
+        '',
+        fundingAdvanced()
+      )+
+      investmentBlock();
+  }
+
+  if(type==='case2'){
+    root.innerHTML=
+      block('על הנכס',
+        fieldHtml(slot,'price','מחיר חוזה דירה על הנייר ₪',getDefault(slot,type,'price'))+
+        fieldHtml(slot,'equity','הון עצמי לעסקה ₪',getDefault(slot,type,'equity')),
+        '',
+        purchaseCostsRows(slot,type),
+        saleAdvanced()
+      )+
+      block('מימון',
+        fieldHtml(slot,'mortgageYears','תקופת משכנתה בשנים',getDefault(slot,type,'mortgageYears')),
+        fieldHtml(slot,'ltvLimit','אחוז מימון מקסימלי לפי בנק %',getDefault(slot,type,'ltvLimit'))+
+        fieldHtml(slot,'manualMortgage','משכנתה ידנית ₪, אופציונלי',getDefault(slot,type,'manualMortgage'),{placeholder:'ריק = מחושב'})+
+        fieldHtml(slot,'manualPayment','החזר חודשי ידני ₪, אופציונלי',getDefault(slot,type,'manualPayment'),{placeholder:'ריק = שפיצר'})+
+        fieldHtml(slot,'mortgageStartMonth','תחילת תשלום משכנתה בחודש',getDefault(slot,type,'mortgageStartMonth'))+
+        fieldHtml(slot,'bridgeMonthlyCost','עלות מימון ביניים חודשית ₪',getDefault(slot,type,'bridgeMonthlyCost')),
+        '',
+        fundingAdvanced()
+      )+
+      block('שכירות',
+        fieldHtml(slot,'waitMonths','חודשים עד מסירה',getDefault(slot,type,'waitMonths'))+
+        fieldHtml(slot,'rentUntilDelivery','שכירות חודשית עד מסירה ₪',getDefault(slot,type,'rentUntilDelivery')),
+        '',
+        '',
+        ''
+      )+
+      investmentBlock();
+  }
+
+  if(type==='case3'){
+    root.innerHTML=
+      block('על הנכס',
+        fieldHtml(slot,'price','מחיר נכס ₪',getDefault(slot,type,'price'))+
+        fieldHtml(slot,'equity','הון עצמי לעסקה ₪',getDefault(slot,type,'equity')),
+        '',
+        purchaseCostsRows(slot,type),
+        saleAdvanced()
+      )+
+      block('מימון',
+        fieldHtml(slot,'mortgageYears','תקופת משכנתה בשנים',getDefault(slot,type,'mortgageYears')),
+        fieldHtml(slot,'ltvLimit','אחוז מימון מקסימלי לפי בנק %',getDefault(slot,type,'ltvLimit'))+
+        fieldHtml(slot,'manualMortgage','משכנתה ידנית ₪, אופציונלי',getDefault(slot,type,'manualMortgage'),{placeholder:'ריק = מחושב'})+
+        fieldHtml(slot,'manualPayment','החזר חודשי ידני ₪, אופציונלי',getDefault(slot,type,'manualPayment'),{placeholder:'ריק = שפיצר'}),
+        '',
+        fundingAdvanced()
+      )+
+      block('שכירות',
+        fieldHtml(slot,'rentReceived','שכירות חודשית מתקבלת ברוטו ₪',getDefault(slot,type,'rentReceived'))+
+        fieldHtml(slot,'rentPaid','שכירות חודשית למגורים ₪',getDefault(slot,type,'rentPaid')),
+        fieldHtml(slot,'manualVacancy','חודשי ריקנות ידניים בשנה',getDefault(slot,type,'manualVacancy'),{placeholder:'ריק = לפי הנחה כללית'})+
+        fieldHtml(slot,'manualRentTax','מס/הוצאות שכירות ידניים %',getDefault(slot,type,'manualRentTax'),{placeholder:'ריק = לפי הנחה כללית'}),
+        fieldHtml(slot,'moveCost','עלות מעבר לכל מעבר ₪',getDefault(slot,type,'moveCost'))+
+        fieldHtml(slot,'moveCount','מספר מעברים ידני',getDefault(slot,type,'moveCount'),{placeholder:'ריק = לפי כלל 2 מעברים ל-10 שנים'}),
+        fieldHtml(slot,'netRentAvg_calc','שכירות נטו חודשית ממוצעת ₪',0,{readonly:true,calc:true})+
+        fieldHtml(slot,'rentGap_calc','פער שכירות נטו מול החזר ₪',0,{readonly:true,calc:true})
+      )+
+      investmentBlock();
+  }
+
+  if(type==='case4'){
+    root.innerHTML=
+      block('שכירות',
+        fieldHtml(slot,'rentPaid','שכירות חודשית למגורים ₪',getDefault(slot,type,'rentPaid'),{small:'השכירות עולה לאורך השנים לפי עליית השכירות בהנחות השוק.'})+
+        fieldHtml(slot,'avgRent_calc','שכירות חודשית ממוצעת בתקופה ₪',0,{readonly:true,calc:true}),
+        '',
+        fieldHtml(slot,'moveCost','עלות מעבר לכל מעבר ₪',getDefault(slot,type,'moveCost'))+
+        fieldHtml(slot,'moveCount','מספר מעברים ידני',getDefault(slot,type,'moveCount'),{placeholder:'ריק = לפי כלל 2 מעברים ל-10 שנים'})+
+        fieldHtml(slot,'extraCosts','עלויות נוספות חד־פעמיות ₪',getDefault(slot,type,'extraCosts'))+
+        fieldHtml(slot,'moveCountUsed_calc','מספר מעברים שנכנס לחישוב',0,{readonly:true,calc:true})+
+        fieldHtml(slot,'movingTotal_calc','עלות מעברים ועלויות חד־פעמיות כוללת ₪',0,{readonly:true,calc:true}),
+        ''
+      )+
+      block('השקעות וקופות',
+        fieldHtml(slot,'monthlyInvestment','השקעה חודשית נוספת לקופות ₪',getDefault(slot,type,'monthlyInvestment'),{small:'מתווספת בכל חודש בנוסף לעודף תקציבי אם קיים.'})+
+        fieldHtml(slot,'investmentStart_calc','הון התחלתי בשוק ההון ₪',0,{readonly:true,calc:true}),
+        '',
+        '',
+        ''
+      );
+  }
+}
+function computedFields(slot){return sectionRow('נתונים מחושבים')+
+fieldHtml(slot,'bankMax_calc','משכנתה מקסימלית לפי בנק ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'minEquity_calc','הון עצמי מינימלי לפי בנק ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'requiredMortgage_calc','משכנתה נדרשת לפי ההון שהוזן ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'mortgage_calc','סכום משכנתה שנכנס לחישוב ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'fundingGap_calc','גירעון/פער הון מול דרישת הבנק ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'actualEquity_calc','הון שננעל בפועל בנדל״ן ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'payment_calc','החזר חודשי משכנתה ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'balance_calc','יתרת חוב בסוף ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'totalPaid_calc','סך החזרים ששולמו לבנק ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'principalRepaid_calc','קרן שנפרעה מתוך המשכנתה ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'interestPaid_calc','ריבית משוערת ששולמה ₪',0,{readonly:true,calc:true})+
+fieldHtml(slot,'repaymentRatio_calc','יחס החזר לכל 1 ₪ לאורך המשכנתה',0,{readonly:true,calc:true})+
+fieldHtml(slot,'investStart_calc','יתרת הון התחלתית להשקעות ₪',0,{readonly:true,calc:true});}
+function changeSlotType(slot){renderFields(slot,raw(`slot${slot}_type`));calculateAll()}
+function handleInputChange(e){if(e&&e.target&&e.target.id==='years')refreshMoveDefaults();calculateAll()}
+function addInputListeners(){document.querySelectorAll('input,select').forEach(x=>{if(!x.dataset.bound){x.dataset.bound='1';x.addEventListener('input',handleInputChange);x.addEventListener('change',handleInputChange)}})}
+function pmt(principal,annualRate,years){if(principal<=0||years<=0)return 0;const n=years*12,r=annualRate/100/12;if(r===0)return principal/n;return principal*r/(1-Math.pow(1+r,-n))}
+function loanBalance(principal,annualRate,payment,monthsPaid){if(principal<=0)return 0;const r=annualRate/100/12;if(monthsPaid<=0)return principal;if(r===0)return Math.max(0,principal-payment*monthsPaid);const bal=principal*Math.pow(1+r,monthsPaid)-payment*((Math.pow(1+r,monthsPaid)-1)/r);return Math.max(0,bal)}
+function mortgageStats(principal,annualRate,years,totalMonths,startMonth,manualPayment){const term=years*12;const calc=pmt(principal,annualRate,years);const pay=manualPayment>0?manualPayment:calc;const monthsPaid=Math.max(0,Math.min(term,totalMonths-startMonth));const balance=monthsPaid>0?loanBalance(principal,annualRate,pay,monthsPaid):principal;const totalPaid=pay*monthsPaid;return{term,calc,pay,monthsPaid,balance,totalPaid,principalRepaid:Math.max(0,principal-balance),interestPaid:Math.max(0,totalPaid-Math.max(0,principal-balance)),repaymentRatio:principal>0?(calc*term/principal):0}}
+function financePlan(price,plannedEquity,ltv,manualMortgageRaw,g){const bankMax=price*(ltv/100);const desired=manualMortgageRaw!==''?parseInputNumber(manualMortgageRaw):Math.max(0,price-plannedEquity);const mortgage=Math.max(0,Math.min(desired,bankMax));const equityNeeded=Math.max(0,price-mortgage);const actualEquityUsed=Math.min(g.equityAvailable,equityNeeded);const fundingGap=Math.max(0,equityNeeded-g.equityAvailable);const plannedGap=Math.max(0,equityNeeded-plannedEquity);return{bankMax,minEquity:Math.max(0,price-bankMax),desired,mortgage,equityNeeded,actualEquityUsed,fundingGap,plannedGap,status:desired>bankMax?'המשכנתה הנדרשת גבוהה ממגבלת הבנק':'תקין מול מגבלת הבנק'}}
+function avgGrowing(base,monthlyGrowth,months){if(months<=0)return 0;if(monthlyGrowth===0)return base;let sum=0;for(let m=0;m<months;m++)sum+=base*Math.pow(1+monthlyGrowth,m);return sum/months}
+function oneTimeEventsFromMoving(moveCost,moveCount,months,extra=0){const events=[];if(extra>0)events.push({month:0,amount:extra,reason:'עלויות נוספות'});const count=Math.max(0,Math.round(moveCount));if(moveCost>0&&count>0){for(let i=0;i<count;i++){const month=count===1?0:Math.round(i*(months-1)/Math.max(1,count-1));events.push({month,amount:moveCost,reason:'עלויות מעבר'});}}return events}
+function defaultMoves(years){return Math.max(0,Math.round((years/10)*2))}
+function optional(slot,field,fallback){return hasInput(`alt${slot}_${field}`)?getInput(`alt${slot}_${field}`):fallback}
+function getSlotVal(slot,field){return getInput(`alt${slot}_${field}`)}function getSlotRaw(slot,field){return raw(`alt${slot}_${field}`)}
+
+function purchaseCostsRows(slot,type){const req=selectHtml(slot,'taxStatus','סטטוס מס רכישה',getDefault(slot,type,'taxStatus')||'single',[['single','דירה יחידה / משפר דיור'],['additional','דירה נוספת'],['none','ללא מס רכישה'],['manual','מס רכישה ידני']])+fieldHtml(slot,'manualPurchaseTax','מס רכישה ידני ₪',getDefault(slot,type,'manualPurchaseTax'),{placeholder:'ריק = חישוב לפי סטטוס'})+fieldHtml(slot,'brokerPct','תיווך % לפני מע״מ',getDefault(slot,type,'brokerPct'),{placeholder:'ריק = לפי הנחה כללית; 0 = אין תיווך'})+fieldHtml(slot,'lawyerPct','עו״ד רוכש % לפני מע״מ',getDefault(slot,type,'lawyerPct'),{placeholder:'ריק = לפי הנחה כללית'})+fieldHtml(slot,'mortgageFixedCost','עלויות משכנתה בסיסיות ₪',getDefault(slot,type,'mortgageFixedCost'),{placeholder:'ריק = לפי הנחה כללית'})+fieldHtml(slot,'registryFixedCost','שמאות/אגרות/רישום ₪',getDefault(slot,type,'registryFixedCost'),{placeholder:'ריק = לפי הנחה כללית'})+(type==='case2'?fieldHtml(slot,'contractorLegalCost','עו״ד קבלן/רישום זכויות ₪',getDefault(slot,type,'contractorLegalCost'),{placeholder:'ריק = לפי הנחה כללית'}):'')+fieldHtml(slot,'manualRequiredCosts','דריסה ידנית של עלויות חובה ₪',getDefault(slot,type,'manualRequiredCosts'),{placeholder:'ריק = חישוב אוטומטי'})+fieldHtml(slot,'purchaseTax_calc','מס רכישה שנכנס לחישוב ₪',0,{readonly:true,calc:true})+fieldHtml(slot,'brokerCost_calc','עלות תיווך כולל מע״מ ₪',0,{readonly:true,calc:true})+fieldHtml(slot,'lawyerCost_calc','עלות עו״ד כולל מע״מ ₪',0,{readonly:true,calc:true})+fieldHtml(slot,'requiredPurchase_calc','סה״כ עלויות חובה ₪',0,{readonly:true,calc:true});const opt=(type==='case2'?fieldHtml(slot,'upgrades','שדרוגים/חיבורים/התאמות ₪',getDefault(slot,type,'upgrades'),{small:'תוספת רשות. ריק/0 לא מנפח את העסקה.'}):'')+fieldHtml(slot,'inspectionCost','בדק בית / בדיקה הנדסית ₪',getDefault(slot,type,'inspectionCost'))+fieldHtml(slot,'advisorCost','ליווי משקיעים / ייעוץ נוסף ₪',getDefault(slot,type,'advisorCost'))+fieldHtml(slot,'renovationCost','שיפוץ / התאמות ₪',getDefault(slot,type,'renovationCost'))+fieldHtml(slot,'furnitureCost','ריהוט / מוצרי חשמל ₪',getDefault(slot,type,'furnitureCost'))+fieldHtml(slot,'extraCosts','אחר / תוספות רשות נוספות ₪',getDefault(slot,type,'extraCosts'))+fieldHtml(slot,'optionalPurchase_calc','סה״כ תוספות רשות ₪',0,{readonly:true,calc:true});return sectionRow('עלויות רכישה וכניסה')+fieldHtml(slot,'entryCosts_calc','סה״כ עלויות רכישה וכניסה לחישוב ₪',0,{readonly:true,calc:true,small:'עלויות חובה מחושבות + תוספות רשות שהוזנו.'})+detailsRows('פירוט עלויות חובה מחושבות',req)+detailsRows('תוספות רשות לקנייה',opt)}
+function marginalTax(price,brackets){let tax=0,prev=0;for(const [limit,rate] of brackets){const top=Number.isFinite(limit)?limit:price;const chunk=Math.max(0,Math.min(price,top)-prev);tax+=chunk*rate/100;prev=top;if(price<=top)break}return Math.max(0,tax)}
+function autoPurchaseTax(price,status){if(status==='none')return 0;if(status==='additional')return marginalTax(price,[[6055070,8],[Infinity,10]]);return marginalTax(price,[[1978745,0],[2347040,3.5],[6055070,5],[20183565,8],[Infinity,10]])}
+function calcPurchaseCosts(slot,type,price,g){const vat=1+(g.vatPct||0)/100;const status=raw(`alt${slot}_taxStatus`)||'single';const manualTaxRaw=getSlotRaw(slot,'manualPurchaseTax');const tax=(status==='manual'||manualTaxRaw!=='')?getSlotVal(slot,'manualPurchaseTax'):autoPurchaseTax(price,status);const brokerPct=optional(slot,'brokerPct',g.brokerPct||0);const lawyerPct=optional(slot,'lawyerPct',g.lawyerPct||0);const brokerCost=price*brokerPct/100*vat;const lawyerCost=price*lawyerPct/100*vat;const mortgageFixed=optional(slot,'mortgageFixedCost',g.mortgageFixedCost||0);const registryFixed=optional(slot,'registryFixedCost',g.registryFixedCost||0);const contractorLegal=type==='case2'?optional(slot,'contractorLegalCost',g.contractorLegalCost||0):0;let required=tax+brokerCost+lawyerCost+mortgageFixed+registryFixed+contractorLegal;if(getSlotRaw(slot,'manualRequiredCosts')!=='')required=getSlotVal(slot,'manualRequiredCosts');const optionalCosts=getSlotVal(slot,'inspectionCost')+getSlotVal(slot,'advisorCost')+getSlotVal(slot,'renovationCost')+getSlotVal(slot,'furnitureCost')+getSlotVal(slot,'extraCosts')+(type==='case2'?getSlotVal(slot,'upgrades'):0);const total=required+optionalCosts;setCalc(slot,'purchaseTax',tax);setCalc(slot,'brokerCost',brokerCost);setCalc(slot,'lawyerCost',lawyerCost);setCalc(slot,'requiredPurchase',required);setCalc(slot,'optionalPurchase',optionalCosts);setCalc(slot,'entryCosts',total);return{tax,brokerCost,lawyerCost,mortgageFixed,registryFixed,contractorLegal,required,optional:optionalCosts,total,status,brokerPct,lawyerPct}}
+function withdraw(state,amount,reason){amount=Math.max(0,amount);if(amount===0)return;const before=state.account;if(before>=amount){const basisReduction=before>0?state.basis*(amount/before):0;state.account-=amount;state.basis=Math.max(0,state.basis-basisReduction)}else{state.account=0;state.basis=0;state.deficit+=amount-before;state.deficitReasons[reason]=(state.deficitReasons[reason]||0)+(amount-before)}}
+function deposit(state,amount){amount=Math.max(0,amount);if(amount>0){state.account+=amount;state.basis+=amount;state.monthlyDeposits+=amount}}
+function simulateInvestment({initial,months,monthlyRate,capitalTaxPct,monthlyHousingBudget,freeMonthlyCash,monthlyHousingFn,monthlyTargetInvestment,events}){const state={account:Math.max(0,initial),basis:Math.max(0,initial),deficit:Math.max(0,-initial),deficitReasons:{},monthlyDeposits:0,monthsOver:0,maxMonthlyOver:0,totalMonthlyOver:0,totalHousing:0,totalTargetInvest:0,totalFreeCash:0,totalHousingSurplus:0,totalNetMonthlyToInvest:0};if(initial<0)state.deficitReasons['חסר הון עצמי בתחילת הדרך']=Math.abs(initial);const byMonth={};for(const ev of events||[]){const m=Math.max(0,Math.min(months-1,Math.round(ev.month||0)));(byMonth[m]=byMonth[m]||[]).push(ev)}for(let m=0;m<months;m++){if(byMonth[m])for(const ev of byMonth[m])withdraw(state,ev.amount,ev.reason||'עלויות חד־פעמיות');const housing=monthlyHousingFn?Number(monthlyHousingFn(m)||0):0;const target=Math.max(0,monthlyTargetInvestment||0);const freeCash=Math.max(0,freeMonthlyCash||0);state.totalHousing+=housing;state.totalTargetInvest+=target;state.totalFreeCash+=freeCash;const housingGap=(monthlyHousingBudget||0)-housing;if(housingGap<0){const over=-housingGap;state.monthsOver++;state.maxMonthlyOver=Math.max(state.maxMonthlyOver,over);state.totalMonthlyOver+=over}else{state.totalHousingSurplus+=housingGap}const monthlyToInvest=housingGap+freeCash+target;state.totalNetMonthlyToInvest+=monthlyToInvest;if(monthlyToInvest>=0){deposit(state,monthlyToInvest)}else{withdraw(state,-monthlyToInvest,'חריגה נטו אחרי הון תזרימי פנוי')}state.account*=1+monthlyRate;state.basis=Math.min(state.basis,state.account)}const gain=Math.max(0,state.account-state.basis);const tax=gain*(capitalTaxPct/100);const net=Math.max(0,state.account-tax);return{gross:state.account,net,tax,gain,basis:state.basis,deficit:state.deficit,deficitReasons:state.deficitReasons,monthlyDeposits:state.monthlyDeposits,monthsOver:state.monthsOver,maxMonthlyOver:state.maxMonthlyOver,totalMonthlyOver:state.totalMonthlyOver,totalHousing:state.totalHousing,totalTargetInvest:state.totalTargetInvest,totalFreeCash:state.totalFreeCash,totalHousingSurplus:state.totalHousingSurplus,totalNetMonthlyToInvest:state.totalNetMonthlyToInvest}}
+function setCalc(slot,field,val){setInput(`alt${slot}_${field}_calc`,val)}
+function setWarn(slot,msgs){const box=el(`slot${slot}Warnings`);if(!box)return;if(!msgs||!msgs.length){box.style.display='none';box.innerHTML='';return}box.style.display='block';box.innerHTML=msgs.map(m=>`<div>${m}</div>`).join('')}
+
+function calculateSlot(slot,g){const type=raw(`slot${slot}_type`)||'none';const name=raw(`slot${slot}_name`)||typeNames[type];if(type==='none')return null;const monthlyTargetInvestment=getSlotVal(slot,'monthlyInvestment');let warnings=[];let propertyFinal=0,mortgageBalance=0,selling=0,mortgagePayment=0,actualEquity=0,initialInvest=0,events=[],monthlyHousingFn=()=>0,entryCosts=0,details={};
+if(type==='case1'||type==='case2'||type==='case3'){const price=getSlotVal(slot,'price');const plannedEquity=getSlotVal(slot,'equity');const ltv=getSlotVal(slot,'ltvLimit')||75;const manualMortgage=getSlotRaw(slot,'manualMortgage');const plan=financePlan(price,plannedEquity,ltv,manualMortgage,g);actualEquity=plan.actualEquityUsed;initialInvest=g.equityAvailable-actualEquity;const purchase=calcPurchaseCosts(slot,type,price,g);entryCosts=purchase.total;const startMonth=type==='case2'?Math.max(0,Math.round(getSlotVal(slot,'mortgageStartMonth'))):0;const manualPayment=hasInput(`alt${slot}_manualPayment`)?getSlotVal(slot,'manualPayment'):0;const stats=mortgageStats(plan.mortgage,g.mortgageRate,getSlotVal(slot,'mortgageYears'),g.months,startMonth,manualPayment);mortgageBalance=stats.balance;mortgagePayment=stats.pay;const annualMaint=hasInput(`alt${slot}_manualMaintenance`)?getSlotVal(slot,'manualMaintenance'):(price*g.maintenancePct/100);const maintMonthly=annualMaint/12;propertyFinal=price*Math.pow(1+g.appreciation/100,g.years);selling=hasInput(`alt${slot}_manualSelling`)?getSlotVal(slot,'manualSelling'):(propertyFinal*g.sellingCostPct/100);selling+=getSlotVal(slot,'endTaxes');events.push({month:0,amount:entryCosts,reason:'עלויות רכישה וכניסה'});if(plan.fundingGap>0)events.push({month:0,amount:plan.fundingGap,reason:'חסר הון עצמי מול דרישת הבנק'});setCalc(slot,'bankMax',plan.bankMax);setCalc(slot,'minEquity',plan.minEquity);setCalc(slot,'requiredMortgage',plan.desired);setCalc(slot,'mortgage',plan.mortgage);setCalc(slot,'fundingGap',plan.fundingGap);setCalc(slot,'actualEquity',actualEquity);setCalc(slot,'payment',stats.pay);setCalc(slot,'balance',stats.balance);setCalc(slot,'totalPaid',stats.totalPaid);setCalc(slot,'principalRepaid',stats.principalRepaid);setCalc(slot,'interestPaid',stats.interestPaid);setCalc(slot,'repaymentRatio',stats.repaymentRatio);setCalc(slot,'investStart',Math.max(0,initialInvest));if(plan.desired>plan.bankMax)warnings.push(`<span class="bad">מימון:</span> המשכנתה שנדרשה גבוהה ממגבלת הבנק. המודל משתמש במקסימום בנקאי ומציג פער אם חסר הון.`);if(manualPayment>0&&manualPayment<stats.calc*0.85)warnings.push(`<span class="warn">משכנתה:</span> ההחזר הידני נמוך משמעותית מהחזר שפיצר המחושב.`);details={price,plan,stats,annualMaint,purchase};
+ if(type==='case1'){monthlyHousingFn=(m)=>{const mortgageDue=m<stats.term?stats.pay:0;return mortgageDue+maintMonthly};}
+ if(type==='case2'){const wait=Math.min(g.months,Math.max(0,Math.round(getSlotVal(slot,'waitMonths'))));const rent0=getSlotVal(slot,'rentUntilDelivery');const bridge=getSlotVal(slot,'bridgeMonthlyCost');const constructionAdd=price*(g.constructionIndex/100)*(wait/12);events.push({month:wait,amount:constructionAdd,reason:'מדד תשומות בנייה'});monthlyHousingFn=(m)=>{const rent=m<wait?rent0*Math.pow(1+g.monthlyRentGrowth,m):0;const mortgageDue=(m>=startMonth&&m<startMonth+stats.term)?stats.pay:0;const bridgeDue=m<wait?bridge:0;const maint=m>=wait?maintMonthly:0;return rent+mortgageDue+bridgeDue+maint};details.wait=wait;details.constructionAdd=constructionAdd;}
+ if(type==='case3'){const rentReceived=getSlotVal(slot,'rentReceived');const vacancy=optional(slot,'manualVacancy',g.vacancyMonths);const rentTax=optional(slot,'manualRentTax',g.rentTaxPct);const rentPaid0=getSlotVal(slot,'rentPaid');const mvCount=hasInput(`alt${slot}_moveCount`)?getSlotVal(slot,'moveCount'):defaultMoves(g.years);const mvCost=getSlotVal(slot,'moveCost');events=events.concat(oneTimeEventsFromMoving(mvCost,mvCount,g.months,0));monthlyHousingFn=(m)=>{const grossIn=rentReceived*Math.pow(1+g.monthlyRentGrowth,m);const netIn=grossIn*Math.max(0,1-vacancy/12)*Math.max(0,1-rentTax/100);const rentOut=rentPaid0*Math.pow(1+g.monthlyRentGrowth,m);const mortgageDue=m<stats.term?stats.pay:0;return mortgageDue+rentOut+maintMonthly-netIn};const avgNet=avgGrowing(rentReceived,g.monthlyRentGrowth,g.months)*Math.max(0,1-vacancy/12)*Math.max(0,1-rentTax/100);setCalc(slot,'netRentAvg',avgNet);setCalc(slot,'rentGap',avgNet-stats.pay);details.moveCount=mvCount;details.moveTotal=mvCost*mvCount;}
+}else if(type==='case4'){initialInvest=g.equityAvailable;const rent0=getSlotVal(slot,'rentPaid');const mvCost=getSlotVal(slot,'moveCost');const mvCount=hasInput(`alt${slot}_moveCount`)?getSlotVal(slot,'moveCount'):defaultMoves(g.years);const extraCosts=getSlotVal(slot,'extraCosts');events=oneTimeEventsFromMoving(mvCost,mvCount,g.months,extraCosts);monthlyHousingFn=(m)=>rent0*Math.pow(1+g.monthlyRentGrowth,m);setCalc(slot,'moveCountUsed',mvCount);setCalc(slot,'movingTotal',mvCost*mvCount+extraCosts);setCalc(slot,'avgRent',avgGrowing(rent0,g.monthlyRentGrowth,g.months));setCalc(slot,'investmentStart',initialInvest);details.moveCount=mvCount;details.moveTotal=mvCost*mvCount;}
+const sim=simulateInvestment({initial:initialInvest,months:g.months,monthlyRate:g.monthlyAlt,capitalTaxPct:g.capitalGainsTax,monthlyHousingBudget:g.monthlyHousingBudget,freeMonthlyCash:g.freeMonthlyCash,monthlyHousingFn,monthlyTargetInvestment:monthlyTargetInvestment,events});const netWorth=propertyFinal-mortgageBalance-selling+sim.net-sim.deficit;const realNet=netWorth/Math.pow(1+g.inflation/100,g.years);if(sim.monthsOver>0)warnings.push(`<span class="warn">תקציב דיור:</span> קיימת חריגה ב-${sim.monthsOver} חודשים. חריגה חודשית מקסימלית: ${fmtMoney(sim.maxMonthlyOver)}.`);if(sim.deficit>0)warnings.push(`<span class="bad">גירעון:</span> נוצר גירעון לא ממומן של ${fmtMoney(sim.deficit)}. מקור: ${Object.entries(sim.deficitReasons).map(([k,v])=>`${k} ${fmtMoney(v)}`).join(' | ')}`);setWarn(slot,warnings);return{slot,type,name,netWorth,realNet,propertyFinal,mortgageBalance,selling,investmentNet:sim.net,investmentGross:sim.gross,investmentTax:sim.tax,investmentGain:sim.gain,initialInvest:Math.max(0,initialInvest),monthlyDeposits:sim.monthlyDeposits,monthlyTargetInvestment,deficit:sim.deficit,deficitReasons:sim.deficitReasons,monthsOver:sim.monthsOver,maxMonthlyOver:sim.maxMonthlyOver,totalMonthlyOver:sim.totalMonthlyOver,totalHousing:sim.totalHousing,totalFreeCash:sim.totalFreeCash,totalHousingSurplus:sim.totalHousingSurplus,totalNetMonthlyToInvest:sim.totalNetMonthlyToInvest,mortgagePayment,actualEquity,entryCosts,details,warnings}}
+function calculateAll(){const g=globals();results=[];for(let i=1;i<=slotCount;i++){const r=calculateSlot(i,g);if(r)results.push(r)}renderOutputs(g);return results}
+function renderOutputs(g){const out=el('outputs');out.innerHTML='';if(!results.length){out.innerHTML='<p class="subtle">לא נבחרו חלופות להשוואה.</p>';return}const max=Math.max(...results.map(r=>r.netWorth)),min=Math.min(...results.map(r=>r.netWorth));for(const r of results){const cls=r.netWorth===max?' best':r.netWorth===min?' low':'';out.insertAdjacentHTML('beforeend',`<div class="metric${cls}"><div class="name">${r.name}</div><div class="value">${fmtMoney(r.netWorth)}</div><div class="desc">ריאלי: ${fmtMoney(r.realNet)} · השקעות נטו: ${fmtMoney(r.investmentNet)} · גירעון: ${fmtMoney(r.deficit)}</div></div>`)}renderSummary();renderComparison(g)}
+function renderSummary(){const head=el('summaryHead');const tb=el('summaryTable').querySelector('tbody');head.innerHTML='<th>מדד</th>'+results.map(r=>`<th>${r.name}</th>`).join('');const rows=[['סוג מקרה',r=>typeNames[r.type]],['הון נטו בסוף',r=>fmtMoney(r.netWorth)],['הון נטו ריאלי',r=>fmtMoney(r.realNet)],['שווי נכס בסוף',r=>fmtMoney(r.propertyFinal)],['יתרת משכנתה בסוף',r=>fmtMoney(r.mortgageBalance)],['עלות מכירה רעיונית/מסים',r=>fmtMoney(r.selling)],['הון שננעל בנדל״ן',r=>fmtMoney(r.actualEquity)],['עלויות רכישה וכניסה',r=>fmtMoney(r.entryCosts)],['יתרת הון התחלתית להשקעות',r=>fmtMoney(r.initialInvest)],['הפקדות חודשיות מצטברות להשקעות',r=>fmtMoney(r.monthlyDeposits)],['שווי השקעות נטו בסוף',r=>fmtMoney(r.investmentNet)],['מס רווחי הון משוער',r=>fmtMoney(r.investmentTax)],['גירעון לא ממומן',r=>fmtMoney(r.deficit)],['חודשים בחריגה מתקציב הדיור',r=>fmtNum(r.monthsOver)],['חריגה חודשית מקסימלית מתקציב הדיור',r=>fmtMoney(r.maxMonthlyOver)],['הון תזרימי פנוי שהוזרם בתקופה',r=>fmtMoney(r.totalFreeCash)],['עודף דיור שהופנה להשקעות',r=>fmtMoney(r.totalHousingSurplus)],['תזרים חודשי נטו מצטבר להשקעות',r=>fmtMoney(r.totalNetMonthlyToInvest)],['החזר משכנתה חודשי',r=>fmtMoney(r.mortgagePayment)],['סך תזרים דיור/נדל״ן נטו בתקופה',r=>fmtMoney(r.totalHousing)],['השקעה חודשית נוספת שהוזנה',r=>fmtMoney(r.monthlyTargetInvestment)]];tb.innerHTML=rows.map(row=>`<tr><td class="label">${row[0]}</td>${results.map(r=>`<td>${row[1](r)}</td>`).join('')}</tr>`).join('')}
+function renderComparison(g){const cards=el('comparisonCards'),tb=el('comparisonTable').querySelector('tbody');cards.innerHTML='';tb.innerHTML='';if(!results.length)return;let baselineIdxRaw=el('compareBaseline').value;let base;if(baselineIdxRaw==='min')base=results.reduce((a,b)=>a.netWorth<b.netWorth?a:b);else if(baselineIdxRaw==='max')base=results.reduce((a,b)=>a.netWorth>b.netWorth?a:b);else base=results[Number(baselineIdxRaw)]||results[0];for(const r of results){const diff=r.netWorth-base.netWorth;cards.insertAdjacentHTML('beforeend',`<div class="metric"><div class="name">${r.name} מול ${base.name}</div><div class="value">${fmtMoney(diff)}</div><div class="desc">פער חיובי = עדיף ביחס לחלופת הבסיס</div></div>`)}const rows=[];for(const r of results){if(r===base)continue;rows.push([`פער ${r.name} מול ${base.name}`,fmtMoney(r.netWorth-base.netWorth),'הפרש בשורה התחתונה הנומינלית']);if(r.type==='case3'||r.type==='case4'){const currentRent=r.type==='case3'?getSlotVal(r.slot,'rentPaid'):getSlotVal(r.slot,'rentPaid');const breakRent=findBreakEvenRent(r.slot,currentRent,base.netWorth,g);rows.push([`שכירות איזון ב-${r.name}`,fmtMoney(breakRent),`אומדן שכירות חודשית התחלתית שתאזן מול ${base.name}`])}}
+tb.innerHTML=rows.map(x=>`<tr><td class="label">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}
+function findBreakEvenRent(slot,currentRent,target,g){let lo=0,hi=Math.max(30000,currentRent*3,1);const old=raw(`alt${slot}_rentPaid`);for(let i=0;i<35;i++){const mid=(lo+hi)/2;el(`alt${slot}_rentPaid`).value=mid;const r=calculateSlot(slot,g);if(r.netWorth>=target)lo=mid;else hi=mid}el(`alt${slot}_rentPaid`).value=old;calculateSlot(slot,g);return lo}
+function refreshMoveDefaults(){for(let i=1;i<=slotCount;i++){const type=raw(`slot${i}_type`);if((type==='case3'||type==='case4')&&!hasInput(`alt${i}_moveCount`)){/* calculation will use new default */}}}
+function collectData(){const data={};document.querySelectorAll('input,select').forEach(x=>{data[x.id]=x.value});return data}
+function applyData(data){if(data&&data.monthlyBudget&&!data.monthlyHousingBudget)data.monthlyHousingBudget=data.monthlyBudget;for(const [id,v] of Object.entries(data||{})){const x=el(id);if(x)x.value=v}renderSlots();for(const [id,v] of Object.entries(data||{})){const x=el(id);if(x)x.value=v}calculateAll()}
+function saveData(){localStorage.setItem('realEstateCompareV22',JSON.stringify(collectData()));alert('הנתונים נשמרו בדפדפן')}
+function loadData(){let s=localStorage.getItem('realEstateCompareV22')||localStorage.getItem('realEstateCompareV18')||localStorage.getItem('realEstateCompareV17')||localStorage.getItem('realEstateCompareV16');if(!s){alert('לא נמצאה שמירה');return}applyData(JSON.parse(s))}
+function resetData(){if(confirm('לאפס את כל הנתונים?')){localStorage.removeItem('realEstateCompareV22');location.reload()}}
+function exportCsv(){calculateAll();const rows=[['שם','סוג','הון נטו','הון נטו ריאלי','השקעות נטו','גירעון','חודשים בחריגה']];for(const r of results)rows.push([r.name,typeNames[r.type],Math.round(r.netWorth),Math.round(r.realNet),Math.round(r.investmentNet),Math.round(r.deficit),r.monthsOver]);const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='real_estate_comparison_v22.csv';a.click();URL.revokeObjectURL(a.href)}
+function toggleQuickCalc(force){const box=el('quickCalculator'),btn=el('calcToggle');const open=force===undefined?!box.classList.contains('open'):!!force;box.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open))}function calcAppend(x){el('quickCalcDisplay').value+=x}function calcClear(){el('quickCalcDisplay').value=''}function calcBack(){const d=el('quickCalcDisplay');d.value=d.value.slice(0,-1)}function calcEval(){const d=el('quickCalcDisplay');try{const expr=d.value.replace(/%/g,'/100');if(!/^[0-9+\-*/().\s]+$/.test(expr))throw new Error('bad');d.value=String(Function('return ('+expr+')')())}catch(e){d.value='שגיאה'}}
+function init(){buildAssumptions();applyScenarioToUsed();for(let i=1;i<=slotCount;i++){if(!el(`slot${i}_type`)){/* later */}}renderInitialSlots();addInputListeners();calculateAll()}
+function renderInitialSlots(){const root=el('slots');root.innerHTML='';for(let i=1;i<=slotCount;i++){const hidden=document.createElement('input');hidden.type='hidden';hidden.id=`slot${i}_type`;hidden.value=defaultSlotType(i);root.appendChild(hidden)}renderSlots()}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
