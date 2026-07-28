@@ -319,5 +319,291 @@
     "case2_netWorth": 1765476.6195042972,
     "case3_netWorth": 1881367.9976506932,
     "case4_netWorth": 1829379.7844554228
+  },
+  "riskMatrixFixtures": {
+    "_meta": {
+      "title": "Stage 1 risk-based golden baseline extension",
+      "description": "Extends the thin default-happy-path baseline above with manual overrides, a monthly/capital deficit scenario, empty-vs-zero contract edge cases, and save/load + CSV smoke tests, per the approved risk-based matrix in docs/calculator/11-stage-refactor-plan.md.",
+      "sourceCommit": "dfdc207d0a72575cc03c667524277d37395bc6ec",
+      "captureMethod_case1_case3": "Computed by driving the real, unmodified modules (js/contracts/user-inputs.js, js/contracts/market-data.js, js/contracts/scenario-data.js, js/scenarios/residential-purchase.js, js/scenarios/investment-property.js) inside the actual running application's browser context via CDP Runtime.evaluate (dynamic import of the live served files), using the same warnings/normalization logic as app.js's calculateScenarioFromInput. This is DOM-independent for case1/case3 by design (Stage 2 migration already decoupled them), so this is equivalent to running the app end-to-end, just without going through form-field typing.",
+      "captureMethod_case2": "case2 (js/scenarios/off-plan-purchase.js) still reads the DOM directly (confirmed dual-source risk, tracked for remediation in Stage 7). Its fixture was therefore captured by actually running the live app in a real browser tab: slot 2 was switched to case2 via the real changeSlotType(2) handler, override fields were set directly on the real rendered DOM inputs, and window.calculateAll() (the real production entry point) was invoked to obtain the exact ScenarioResult produced by the running application, with warnings HTML-stripped for readability (matching the existing default case2 fixture's formatting convention).",
+      "captureMethod_saveLoad_csv": "Captured by running the real app in a browser tab and calling the actual exported functions (collectData/applyData from js/storage/app-storage.js, exportCsv from js/storage/csv-export.js) — not reimplemented or hand-calculated.",
+      "precision": "All numeric results are the raw floating-point values returned by the real code, not rounded, except where the source itself rounds (e.g. CSV export)."
+    },
+    "case1_manual_override": {
+      "purpose": "Exercise financing manual overrides together: OptionalRaw manualMortgage ('1200000') and OptionalNumber manualPayment (7000, provided) on case1, with sufficient equity so no deficit is triggered — isolates override behavior from deficit behavior.",
+      "coveredBehavior": "financing.manualMortgage (raw override of desired mortgage), financing.manualPayment (override of computed mortgageStats payment)",
+      "userInputs": { "years": 10, "equityAvailable": 1100000, "monthlyHousingBudget": 8000, "freeMonthlyCash": 0 },
+      "marketDataActive": "same as activeDefaults.marketDataActive above",
+      "scenarioDataOverrides": {
+        "property": { "price": 2200000, "plannedEquity": 700000 },
+        "financing": { "mortgageYears": 30, "ltvLimit": 75, "manualMortgage": "1200000", "manualPayment": 7000 },
+        "purchaseCosts": { "taxStatus": "single" }
+      },
+      "results": {
+        "netWorth": 2006800.0420089944,
+        "realNet": 1567708.985400549,
+        "propertyFinal": 2956616.0345570687,
+        "mortgageBalance": 917480.6885176033,
+        "selling": 59132.32069114137,
+        "investmentNet": 26797.01666067022,
+        "investmentGross": 29447.33054756034,
+        "investmentTax": 2650.3138868901224,
+        "investmentGain": 10601.25554756049,
+        "deficit": 0,
+        "deficitReasons": {},
+        "actualEquity": 1000000,
+        "entryCosts": 91153.925,
+        "mortgagePayment": 7000,
+        "initialInvest": 100000,
+        "monthlyDeposits": 9999.999999999945,
+        "monthlyTargetInvestment": 0,
+        "totalHousing": 949999.9999999985,
+        "totalFreeCash": 0,
+        "totalHousingSurplus": 9999.999999999945,
+        "totalNetMonthlyToInvest": 9999.999999999945,
+        "monthsOver": 0,
+        "maxMonthlyOver": 0,
+        "totalMonthlyOver": 0,
+        "warningCount": 0,
+        "warnings": []
+      }
+    },
+    "case1_deficit": {
+      "purpose": "Force a real capital deficit via monthly account depletion (not just an upfront funding gap): low housing budget relative to the computed mortgage payment causes 120/120 months over budget and full depletion of the small initial investment account.",
+      "coveredBehavior": "simulateInvestment account depletion -> deficit conversion; deficitReasons aggregation across entry costs and monthly overage; monthsOver/maxMonthlyOver/totalMonthlyOver",
+      "userInputs": { "years": 10, "equityAvailable": 420000, "monthlyHousingBudget": 2500, "freeMonthlyCash": 0 },
+      "marketDataActive": "same as activeDefaults.marketDataActive above",
+      "scenarioDataOverrides": {
+        "property": { "price": 1500000, "plannedEquity": 375000 },
+        "financing": { "mortgageYears": 30, "ltvLimit": 75 },
+        "purchaseCosts": { "taxStatus": "single" }
+      },
+      "results": {
+        "netWorth": 518866.09485298337,
+        "realNet": 405337.36400882027,
+        "propertyFinal": 2015874.5690161833,
+        "mortgageBalance": 920566.2934565615,
+        "selling": 40317.49138032366,
+        "investmentNet": 0,
+        "investmentGross": 0,
+        "investmentTax": 0,
+        "investmentGain": 0,
+        "deficit": 536124.6893263148,
+        "deficitReasons": { "עלויות רכישה וכניסה": 19825, "חריגה נטו אחרי הון תזרימי פנוי": 516299.68932631495 },
+        "actualEquity": 375000,
+        "entryCosts": 64825,
+        "mortgagePayment": 6177.497411052616,
+        "initialInvest": 45000,
+        "monthlyDeposits": 0,
+        "monthlyTargetInvestment": 0,
+        "totalHousing": 816299.6893263131,
+        "totalFreeCash": 0,
+        "totalHousingSurplus": 0,
+        "totalNetMonthlyToInvest": -516299.68932631495,
+        "monthsOver": 120,
+        "maxMonthlyOver": 4302.497411052616,
+        "totalMonthlyOver": 516299.68932631495,
+        "warningCount": 2,
+        "warnings": [
+          "תקציב דיור: קיימת חריגה ב-120 חודשים. חריגה חודשית מקסימלית: ‏4,302 ‏₪.",
+          "גירעון: נוצר גירעון לא ממומן של ‏536,125 ‏₪. מקור: עלויות רכישה וכניסה ‏19,825 ‏₪ | חריגה נטו אחרי הון תזרימי פנוי ‏516,300 ‏₪"
+        ]
+      }
+    },
+    "case3_manual_override": {
+      "purpose": "Exercise rentalIncome manual overrides on case3: OptionalNumber manualVacancy (2 months/year, provided) and manualRentTax (0%, provided), overriding market.vacancyMonths/market.rentTaxPct.",
+      "coveredBehavior": "rentalIncome.manualVacancy, rentalIncome.manualRentTax (both OptionalNumber overrides of market-level rental assumptions)",
+      "userInputs": { "years": 10, "equityAvailable": 750000, "monthlyHousingBudget": 10000, "freeMonthlyCash": 0 },
+      "marketDataActive": "same as activeDefaults.marketDataActive above",
+      "scenarioDataOverrides": {
+        "property": { "price": 1500000, "plannedEquity": 450000 },
+        "financing": { "mortgageYears": 25, "ltvLimit": 75 },
+        "rentalIncome": { "rentReceived": 4800, "manualVacancy": 2, "manualRentTax": 0 },
+        "residentialRent": { "rentPaid": 7000 },
+        "moving": { "moveCost": 25000 },
+        "purchaseCosts": { "taxStatus": "single" }
+      },
+      "results": {
+        "netWorth": 1459739.3133185261,
+        "realNet": 1140346.0185006433,
+        "propertyFinal": 2015874.5690161833,
+        "mortgageBalance": 781423.6531408901,
+        "selling": 40317.49138032366,
+        "investmentNet": 265605.88882355654,
+        "investmentGross": 298563.59030856227,
+        "investmentTax": 32957.70148500575,
+        "investmentGain": 131830.805940023,
+        "deficit": 0,
+        "deficitReasons": {},
+        "actualEquity": 450000,
+        "entryCosts": 64825,
+        "mortgagePayment": 6261.165944054482,
+        "initialInvest": 300000,
+        "monthlyDeposits": 923.1868068759632,
+        "monthlyTargetInvestment": 0,
+        "totalHousing": 1244683.9037205903,
+        "totalFreeCash": 0,
+        "totalHousingSurplus": 923.1868068759632,
+        "totalNetMonthlyToInvest": -44683.903720590766,
+        "monthsOver": 104,
+        "maxMonthlyOver": 907.9961637866254,
+        "totalMonthlyOver": 45607.09052746673,
+        "netRentAvg": 4648.266560378365,
+        "rentGap": -1612.8993836761165,
+        "warningCount": 1,
+        "warnings": [
+          "תקציב דיור: קיימת חריגה ב-104 חודשים. חריגה חודשית מקסימלית: ‏908 ‏₪."
+        ]
+      }
+    },
+    "case2_manual_override": {
+      "purpose": "Representative manual override for case2 (per-matrix requirement covering purchase cases 1/2/3): financing.manualMortgage ('1300000') and manualPayment (7500), captured by actually switching slot 2 to case2 in the live app and calling the real window.calculateAll().",
+      "coveredBehavior": "case2 (off-plan-purchase.js) DOM-driven manualMortgage/manualPayment overrides, construction-index deficit event, full ScenarioResult including calculatedFields",
+      "note": "case2 remains DOM-coupled; this fixture was captured with global user/market inputs left at activeDefaults (years:10, equityAvailable:1000000, monthlyHousingBudget:10000, freeMonthlyCash:0) while only slot 2's own fields were changed.",
+      "inputs": {
+        "price": 2200000,
+        "equity": 650000,
+        "ltvLimit": 75,
+        "mortgageYears": 30,
+        "manualMortgage": "1300000",
+        "manualPayment": "7500",
+        "mortgageStartMonth": 24,
+        "bridgeMonthlyCost": 1500,
+        "waitMonths": 36,
+        "rentUntilDelivery": 6500,
+        "taxStatus": "single",
+        "manualPurchaseTax": "",
+        "brokerPct": 0,
+        "lawyerPct": "",
+        "mortgageFixedCost": "",
+        "registryFixedCost": "",
+        "contractorLegalCost": "",
+        "manualRequiredCosts": "",
+        "inspectionCost": 0,
+        "advisorCost": 0,
+        "upgrades": 0,
+        "renovationCost": 0,
+        "furnitureCost": 0,
+        "extraCosts": 0,
+        "manualMaintenance": "",
+        "manualSelling": "",
+        "endTaxes": 0,
+        "monthlyInvestment": 0
+      },
+      "results": {
+        "netWorth": 1801352.1980234827,
+        "realNet": 1407213.4580410705,
+        "propertyFinal": 2956616.0345570687,
+        "mortgageBalance": 1078358.850611166,
+        "selling": 59132.32069114137,
+        "investmentNet": 156714.97818872513,
+        "investmentGross": 164619.9709183002,
+        "investmentTax": 7904.992729575082,
+        "investmentGain": 31619.97091830033,
+        "initialInvest": 100000,
+        "monthlyDeposits": 176494.44442557494,
+        "monthlyTargetInvestment": 0,
+        "deficit": 174487.6434200038,
+        "deficitReasons": { "מדד תשומות בנייה": 174487.6434200038 },
+        "monthsOver": 12,
+        "maxMonthlyOver": 6085.251358744776,
+        "totalMonthlyOver": 71881.9428122699,
+        "totalHousing": 1095387.4983866934,
+        "totalFreeCash": 0,
+        "totalHousingSurplus": 176494.44442557494,
+        "totalNetMonthlyToInvest": 104612.50161330489,
+        "mortgagePayment": 7500,
+        "actualEquity": 900000,
+        "entryCosts": 59213.925,
+        "warningCount": 2,
+        "warnings": [
+          "תקציב דיור: קיימת חריגה ב-12 חודשים. חריגה חודשית מקסימלית: ‏6,085 ‏₪.",
+          "גירעון: נוצר גירעון לא ממומן של ‏174,488 ‏₪. מקור: מדד תשומות בנייה ‏174,488 ‏₪"
+        ]
+      }
+    },
+    "case1_emptyzero_brokerPct": {
+      "purpose": "Prove the OptionalNumber empty-vs-zero contract for purchaseCosts.brokerPct: left empty (provided=false) must fall back to market.brokerPct (1.5%); explicitly set to 0 (provided=true) must produce zero broker cost. Base inputs otherwise identical to the default case1 fixture above.",
+      "coveredBehavior": "purchaseCosts.brokerPct OptionalNumber resolution vs market fallback",
+      "userInputs": { "years": 10, "equityAvailable": 1000000, "monthlyHousingBudget": 10000, "freeMonthlyCash": 0 },
+      "scenarioDataBase": "same price/equity/financing as default case1 fixture (price 2200000, plannedEquity 700000, ltvLimit 75, mortgageYears 30)",
+      "brokerPctEmpty_provided_false": {
+        "note": "Must equal the default case1 fixture exactly (brokerPct falls back to market.brokerPct = 1.5%).",
+        "entryCosts": 91153.925,
+        "netWorth": 2131855.492736039,
+        "investmentNet": 461793.50347886037
+      },
+      "brokerPctZero_provided_true_value_0": {
+        "entryCosts": 52213.925,
+        "netWorth": 2193892.199713574,
+        "realNet": 1713865.079974784,
+        "investmentNet": 523830.21045639494,
+        "investmentGross": 581978.1175313324,
+        "investmentTax": 58147.907074937466,
+        "investmentGain": 232591.62829974986,
+        "mortgageBalance": 1227421.7246087487,
+        "propertyFinal": 2956616.0345570687,
+        "selling": 59132.32069114137,
+        "deficit": 0,
+        "monthsOver": 0
+      },
+      "entryCostsDiff": 38940,
+      "entryCostsDiffExplanation": "2200000 * 1.5% broker fee * 1.18 VAT = 38940, entirely removed when brokerPct is explicitly 0."
+    },
+    "case1_emptyzero_manualMortgage": {
+      "purpose": "Prove the OptionalRaw empty-vs-zero contract for financing.manualMortgage: raw '' must fall back to the plan-computed desired mortgage; raw '0' is a real, provided override forcing zero financing (fully cash-funded), which drastically changes fundingGap/deficit/investment behavior. Base inputs identical to the default case1 fixture.",
+      "coveredBehavior": "financing.manualMortgage OptionalRaw('') vs OptionalRaw('0') — the most fragile empty-vs-zero distinction in the codebase per the Stage 0/1 risk review",
+      "userInputs": { "years": 10, "equityAvailable": 1000000, "monthlyHousingBudget": 10000, "freeMonthlyCash": 0 },
+      "manualMortgageEmpty_raw_empty_string": {
+        "note": "Must equal the default case1 fixture exactly.",
+        "netWorth": 2131855.492736039,
+        "mortgageBalance": 1227421.7246087487,
+        "deficit": 0
+      },
+      "manualMortgageZero_raw_string_0": {
+        "netWorth": 2991067.7653382737,
+        "realNet": 2336617.357735602,
+        "propertyFinal": 2956616.0345570687,
+        "mortgageBalance": 0,
+        "selling": 59132.32069114137,
+        "investmentNet": 1384737.976472346,
+        "investmentGross": 1482983.9686297942,
+        "investmentTax": 98245.9921574482,
+        "investmentGain": 392983.9686297928,
+        "deficit": 1291153.925,
+        "deficitReasons": { "עלויות רכישה וכניסה": 91153.925, "חסר הון עצמי מול דרישת הבנק": 1200000 },
+        "actualEquity": 1000000,
+        "entryCosts": 91153.925,
+        "mortgagePayment": 0,
+        "initialInvest": 0,
+        "monthlyDeposits": 1090000.0000000014,
+        "totalHousing": 110000.00000000016,
+        "totalHousingSurplus": 1090000.0000000014,
+        "totalNetMonthlyToInvest": 1090000.0000000014,
+        "monthsOver": 0,
+        "warningCount": 1,
+        "warnings": [
+          "גירעון: נוצר גירעון לא ממומן של ‏1,291,154 ‏₪. מקור: עלויות רכישה וכניסה ‏91,154 ‏₪ | חסר הון עצמי מול דרישת הבנק ‏1,200,000 ‏₪"
+        ]
+      }
+    },
+    "save_load_roundtrip_smoke": {
+      "purpose": "Confirm collectData()/applyData() (js/storage/app-storage.js) round-trip DOM state exactly, without going through the alert()-wrapped saveData()/loadData() wrappers.",
+      "captureMethod": "In the live app: snapshot collectData() as 'before'; mutate alt1_price to 9999999 and alt1_equity to 123 (recalculation confirms mutation took effect, netWorth changed to 486887.9381091893); call applyData(before); confirm alt1_price/alt1_equity are restored to their original values and window.calculateAll() reproduces the exact original case1 netWorth.",
+      "result": {
+        "price1Before": "2200000",
+        "mutatedNetWorth": 486887.9381091893,
+        "price1After": "2200000",
+        "equity1After": "700000",
+        "restoredNetWorth": 2131855.492736039,
+        "matchesOriginalBaseline": true
+      }
+    },
+    "csv_export_smoke": {
+      "purpose": "Confirm js/storage/csv-export.js produces the exact expected rows for the default active state (case1/case3/case4), by intercepting URL.createObjectURL in the live app to capture the real Blob content produced by window.exportCsv() (no reimplementation of the row-mapping).",
+      "captureMethod": "Live browser call to window.exportCsv() with URL.createObjectURL and HTMLAnchorElement.prototype.click monkey-patched to capture the Blob instead of triggering a real download; Blob text read back via blob.text().",
+      "csvText": "\ufeff\"שם\",\"סוג\",\"הון נטו\",\"הון נטו ריאלי\",\"השקעות נטו\",\"גירעון\",\"חודשים בחריגה\"\n\"קניית דירה יד 2 למגורים\",\"קניית דירה יד 2 למגורים\",\"2131855\",\"1665402\",\"461794\",\"0\",\"0\"\n\"קניית נכס + מגורים בשכירות\",\"קניית נכס + מגורים בשכירות\",\"1881368\",\"1469722\",\"687235\",\"0\",\"85\"\n\"שוק ההון בלבד + שכירות\",\"שוק ההון בלבד + שכירות\",\"1829380\",\"1429109\",\"1829380\",\"0\",\"0\""
+    }
   }
 }
