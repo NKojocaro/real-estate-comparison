@@ -143,3 +143,28 @@ No risks, no test changes, no rollback needed (read-only verification stage).
 
 - `git diff --stat -- tests/fixtures/v22-regression-baseline.json js/ app.js index.html styles.css` is empty — confirmed zero change to the golden baseline or any source file for the whole of Stage 3.
 - Full suite re-run after the field-maps fix: 35/35 pass.
+
+---
+
+## Stage 4 — Harden Block and Effect Contracts
+
+**Files created:** `docs/calculator/stage4-block-contracts.md`.
+**Files changed:** this file only (this section).
+**Files explicitly not touched:** anything under `js/`, `app.js`, `index.html`, `styles.css`, `tests/`, or `docs/calculator/refactor-analysis-stage1-3-4-he.md`.
+
+### Result
+
+Created the specification-only design document formalizing the four effect shapes (`initialCapitalUse`, `capitalEvent`, `monthlyFlow`, `terminalPosition`) plus `ValidationIssue`/`Diagnostic`/`Warning` shapes.
+
+The design document incorporates the revised rules exactly:
+- **Single ownership of Optional resolution:** Blocks resolve `OptionalNumber`/`OptionalRaw` in `prepare()`, preserving the existing distinction between an omitted value and explicit zero. The compiler does not pre-resolve.
+- **Intended timing emitted by blocks:** Blocks emit intended timing (absolute non-negative months, potentially outside the horizon). The horizon behavior (clamping/intersection) is applied by consumers (e.g., the `legacy-v22` funding policy).
+- **Independent case2 `mortgageStartMonth`:** `mortgageStartMonth` is independent and not derived from `deliveryMonth`. `temporaryHousing` and `bridgeFinancing` end at `deliveryMonth`, and `property` maintenance begins at `deliveryMonth`.
+- **Duplicate detection:** Uses stable effect identity and producer ownership. Categories remain semantic classification values, not global uniqueness keys.
+- **Validation semantics:** `severity: 'error'` blocks execution; `severity: 'warning'` does not block execution.
+
+### Verification
+
+- Re-ran the existing test suite (`PATH="/usr/local/bin:$PATH" npm test`) after the documentation changes.
+- **35/35 tests pass, 0 failures.**
+- Confirmed zero source-code diff: `git diff --stat -- tests/ js/ app.js index.html styles.css` is empty.
