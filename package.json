@@ -1,0 +1,9 @@
+{
+  "name": "real-estate-comparison-calculator",
+  "private": true,
+  "type": "module",
+  "description": "Regression test harness for the real-estate/capital-market comparison calculator. Uses only Node's built-in test runner (node:test + node:assert) — no external test framework dependency.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

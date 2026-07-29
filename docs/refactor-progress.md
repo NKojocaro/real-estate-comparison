@@ -108,3 +108,38 @@ Every field in every contract table in `docs/calculator/refactor-analysis-stage1
 - `globals` remains a **transitional case2/case4 dependency** (both still read `scenarioInput.globals` as `g` instead of `user`/`market` directly) and is retired during case2's/case4's engine migration and the later global-cleanup stage (Stage 8), not by `unified-v1` itself.
 
 No risks, no test changes, no rollback needed (read-only verification stage).
+
+---
+
+## Stage 3 — Build the Regression Test Harness
+
+**Files created:** `package.json`; `tests/helpers/{tolerance,fixture-loader,field-maps,build-scenario-data}.js`; `tests/unit/{finance-plan,mortgage,purchase-costs,property,rent-helpers,investment-simulation}.test.js`; `tests/scenarios/{case1,case3,case4}.test.js`; `docs/case2-manual-verification.md`.
+**Files changed:** this file only (this section).
+**Files explicitly not touched:** `tests/fixtures/v22-regression-baseline.json`, anything under `js/`, `app.js`, `index.html`, `styles.css`.
+
+### Result
+
+`PATH="/usr/local/bin:$PATH" npm test` (Node `v24.18.0`, npm `11.16.0`, both confirmed available from the user's Cursor integrated terminal): **35/35 tests pass, 0 failures.**
+
+- Unit coverage: `financePlan`, `pmt`/`loanBalance`/`mortgageStats`, `calcPurchaseCosts`, `calculateProperty`, `avgGrowing`/`defaultMoves`/`oneTimeEventsFromMoving`/`calculateRentPaid`/`calculateRentalIncome`, `simulateInvestment` + `investment-account`.
+- Scenario coverage (headless, DOM-independent): case1 (default + 4 risk-matrix fixtures: manual override, deficit, both empty-vs-zero pairs), case3 (default + manual override), case4 (default) — all driven through the real, unmodified scenario functions via hand-built `ScenarioInput`/`ScenarioData`, diffed against `tests/fixtures/v22-regression-baseline.json` within the combined absolute+relative tolerance (`tests/helpers/tolerance.js`).
+- case2 remains explicitly out of the automated suite (still DOM-coupled per the Stage 2 finding); `docs/case2-manual-verification.md` documents manual reproduction steps for case2, the save/load round-trip UI, CSV export UI, and UI-generated warnings, with an explicit automated-vs-manual coverage table.
+- No test-only warning-generation logic was created; `warnings`/`warningCount`/`calculatedFields` are excluded from automated comparison (documented reasons in `tests/helpers/field-maps.js`) because they are built by `app.js`'s orchestration layer, not by the pure scenario functions.
+- The fixture loader (`tests/helpers/fixture-loader.js`) resolves the fixture path via `import.meta.url`, not `process.cwd()`, and only reads the file — confirmed no write path exists, and the fixture file's diff is empty after the full run (see below).
+- Numeric comparisons explicitly reject `NaN`/non-finite values (`tests/helpers/tolerance.js`); `deficitReasons` and other non-numeric fields use exact/deep equality, never tolerance.
+- Field coverage is an explicit, structured mapping per case type (`tests/helpers/field-maps.js`); any fixture field not in that mapping fails the test loudly instead of being silently skipped.
+
+### Investigation: case3's `moveCountUsed`/`moveTotal` fixture fields
+
+**Trigger:** the first test run failed with `case3 default fixture field "moveCountUsed" is not mapped for case type "case3"` — the explicit-mapping guard in `tests/helpers/field-maps.js` correctly caught a fixture field with no corresponding production output, rather than silently comparing or skipping it.
+
+**Sources examined:** `docs/STAGE_1_ARCHITECTURE_AUDIT.md`, `docs/STAGE_2_BASELINE.md` (neither documents these fields or any details→top-level adapter); full git history (`git log --oneline --all`: only `f578a13`→`8bae5cc`→`dfdc207`→`465b364`→`ab1cd64` exist; `git show f578a13:tests/fixtures/v22-regression-baseline.json` confirms `moveCountUsed`/`moveTotal` were present in case3's results at the very first commit); `js/scenarios/investment-property.js` (current); `app.js`'s case3 branch (current, unchanged since `f578a13`); `real_estate_comparison_he_v22.html` (the retained, unmodified original pre-modularization single-file app — lines 374–375).
+
+**Finding:** In both the current modular code and the original pre-modularization legacy file, case3 sets `moveCount`/`moveTotal` only on an internal `details` object; `setCalc('moveCountUsed', ...)`/`setCalc('movingTotal', ...)` are called for **case4 only**, never case3, in either version. No production path — current or historical — has ever returned these at the top level for case3. The fixture's values (`moveCountUsed: 2`, `moveTotal: 50000`) exactly equal `details.moveCount`/`details.moveTotal` for case3's default inputs (`moveCost 25000 × defaultMoves(10)=2 = 50000`), and the hybrid naming (case4's `moveCountUsed` label paired with `details`'s internal `moveTotal` name, not case4's real `movingTotal`) indicates these were manually copied from the internal `details` trace object during original fixture capture, not read from any returned/displayed field.
+
+**Conclusion:** this is a **fixture-mapping clarification, not a calculation regression**. The original fixture's numeric values remain correct (for `details.moveCount`/`details.moveTotal`) and were **not modified**. `tests/helpers/field-maps.js` now explicitly excludes `moveCountUsed`/`moveTotal` from case3's automated top-level comparison, with the full evidence above recorded in a code comment. `tests/fixtures/v22-regression-baseline.json` was not touched.
+
+### Verification
+
+- `git diff --stat -- tests/fixtures/v22-regression-baseline.json js/ app.js index.html styles.css` is empty — confirmed zero change to the golden baseline or any source file for the whole of Stage 3.
+- Full suite re-run after the field-maps fix: 35/35 pass.
