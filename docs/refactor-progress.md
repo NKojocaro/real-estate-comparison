@@ -80,6 +80,31 @@ All values are raw (unrounded) floating-point outputs of the real code except wh
 
 ---
 
-## Stage 2
+## Stage 2 — Re-verify Data Contracts and Decisions
 
-_Not yet started._
+**Files read:** `js/contracts/{scenario-data,scenario-result,user-inputs,scenario-input,market-data}.js`, `js/inputs/{scenario-data-reader,market-data,user-inputs}.js`, `js/scenarios/{residential-purchase,off-plan-purchase,investment-property,rent-and-invest}.js`.
+**Files changed:** this file only. No source code touched.
+
+### Contract re-verification result
+
+Every field in every contract table in `docs/calculator/refactor-analysis-stage1-3-4-he.md` (§1.4 `UserInputs`, §1.4 `MarketData` — all 17 assumptions + 2 derived monthly rates, §1.5 `ScenarioData` groups `property`/`financing`/`purchaseCosts`/`investment`/`residentialRent`/`rentalIncome`/`moving`/`delivery`/`temporaryHousing`, §1.6 `ScenarioInput`, §1.7 `ScenarioResult` core + transitional fields) was re-confirmed against the current code. **No mismatches found.** All field names, shapes, and fallback behaviors match exactly. The previously-noted same-name-but-different-group collision (`purchaseCosts.extraCosts` vs. `moving.extraCosts`) is already documented in the analysis doc and is not a new finding.
+
+### case2 dual-data-source issue — confirmed with exact scope, remediation logged
+
+`off-plan-purchase.js` receives a fully-built `scenarioData` (`property`, `financing`, `purchaseCosts`, `delivery`, `temporaryHousing`, `investment`) but only actually consumes `scenarioData.purchaseCosts` (via `calcPurchaseCosts`). Every other group — `property`, `financing`, `delivery`, `temporaryHousing` — is built by `scenario-data-reader.js` and then silently ignored; the module independently re-reads the identical DOM fields itself via `getSlotVal`/`getSlotRaw`/`hasInput`. It also reads `monthlyTargetInvestment` from the top-level `scenarioInput.monthlyTargetInvestment` (DOM-derived in `app.js`) rather than from `scenarioData.investment`.
+
+**Remediation plan:** unchanged from the Stage 1 finding — deferred to case2's Stage 7 migration. At that point case2 must be switched to consume `scenarioData` exclusively (dropping its internal `getSlotVal`/`getSlotRaw`/`hasInput` reads for `property`/`financing`/`delivery`/`temporaryHousing`, and reading `monthlyInvestment` from `scenarioData.investment` like case1/case3/case4 already do) as part of that same migration step, not before.
+
+### `globals` / `monthlyTargetInvestment` duplication — usage finalized
+
+| Field | case1 | case2 | case3 | case4 |
+|---|---|---|---|---|
+| `scenarioInput.globals` | not used | **used** (`g`) | not used | **used** (`g`) |
+| top-level `scenarioInput.monthlyTargetInvestment` | not used | **used** (only consumer) | not used | not used |
+
+- case1 and case3 already exclusively use `scenarioData.investment.monthlyInvestment` and `user`/`market` directly — no duplication remains for them.
+- Top-level `scenarioInput.monthlyTargetInvestment` is a **transitional case2 duplicate** of `scenarioData.investment.monthlyInvestment`, kept only because case2 still reads it directly; it is removed when case2 is migrated (Stage 7) to consume `scenarioData.investment` directly like the other three cases.
+- `scenarioData.investment.monthlyInvestment` itself remains for **`legacy-v22` compatibility** across all cases and is removed only on the **`unified-v1`** path (where all monthly surplus is invested automatically, per §2.2 of the analysis doc), independent of case2's migration.
+- `globals` remains a **transitional case2/case4 dependency** (both still read `scenarioInput.globals` as `g` instead of `user`/`market` directly) and is retired during case2's/case4's engine migration and the later global-cleanup stage (Stage 8), not by `unified-v1` itself.
+
+No risks, no test changes, no rollback needed (read-only verification stage).
